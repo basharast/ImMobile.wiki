@@ -213,6 +213,6 @@ Below is a categorized list of available API functions accessible through `imm`.
 ## 📚 See Also
 
 - [QuickJS-NG Docs](https://quickjs-ng.github.io/quickjs) – for general JS behavior
-- [ImMobile Extensions](https://github.com/basharast/ImMobile/wiki/Extensions) – for advanced extension development
+- [ImMobile Extensions](https://github.com/basharast/ImMobile/wiki/DevExtensions) – for advanced extension development
 
 ---
