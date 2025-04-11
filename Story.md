@@ -26,36 +26,6 @@ That was the vision.
 
 ---
 
-## 🎯 Target Platform
-
-My focus was clear: **ARM32** for the Windows Phone community.
-Could it run elsewhere? Sure. But why bother unless there's a need?
-
----
-
-## 💻 On Open Source
-
-People often ask, "Why not make the whole thing public?"
-I get it — trust and transparency matter. But let’s be real:
-
-You use dozens of closed-source apps every day. If trust is your issue, just don’t use it. Simple.
-
-But if you're a developer or researcher, and especially if you're someone like **Omar from ImGui**, reach out. I’m happy to share.
-
-This is a **community project**. I'm not monetizing it. I never planned to.
-
----
-
-## 🙌 Credits
-
-Big thanks to those who laid the foundation:
-
-- **Developed by**: Bashar Astifan  
-- **ImGui**: [Omar Cornut](https://github.com/ocornut)  
-- **ImGui UWP**: [Ahmed Walid](https://github.com/ahmed605/imgui-uwp)
-
----
-
 # 🧱 The Development Journey
 
 Let me take you through the biggest pain points I encountered, the decisions I made, and the stuff that just wouldn’t work until it finally did.
