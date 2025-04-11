@@ -12,7 +12,7 @@ Welcome to the ImMobile wiki!
 
 - ⚙️ [ImMobile Settings](https://github.com/basharast/ImMobile/wiki/Settings)  
 - 🅰️ [Fonts Management](https://github.com/basharast/ImMobile/wiki/Fonts)  
-- 📁 [Files Management](https://github.com/basharast/ImMobile/wiki/Fonts)  
+- 📁 [Files Management](https://github.com/basharast/ImMobile/wiki/Files)  
 - ☁️ [Cloud (GitHub)](https://github.com/basharast/ImMobile/wiki/Cloud)  
 - 💻 [JSRuntime (Scripts)](https://github.com/basharast/ImMobile/wiki/JSRuntime)  
 - 🔌 [Extensions (Addons)](https://github.com/basharast/ImMobile/wiki/Extensions)  
