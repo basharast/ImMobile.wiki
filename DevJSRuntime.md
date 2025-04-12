@@ -72,7 +72,7 @@ JSRuntime supports special **string constants** that are auto-replaced with path
 
 You can use `console.log(...)` or similar functions, and output will appear in the **script-specific console** in ImMobile.
 
-note that constants my not appear in the real full value in console but that's fine.
+note that constants my not appear in the real full value in console but that's fine I forgot to replace the value for output print.
 
 ---
 
@@ -110,17 +110,18 @@ Below is a categorized list of available API functions accessible through `imm`.
 - `imm.quickDownload(url, dest)`  
   Download a file quickly to `dest`.
   
-  `dest` expected as file name not a full path, I forgot to support full path,
-  file will be at downloads folder by default
+  `dest` expected as file name not a full path, file will be at downloads folder by default
 
 - `imm.getOnlineFileName(url, defaultName)`  
   Get filename from a remote resource.
 
 - `imm.getResponse(url)`  
-  Fetch a remote response as JSON.
+  Fetch a remote response as string, return the response or undefined if fail.
 
 - `imm.downloadResponse(url, dest)`  
   Download response to a file.
+
+  `dest` expected as file name not a full path, file will be at downloads folder by default
 
 - `imm.gitHubContent(user, repo, sub, callback)`  
   Load GitHub content (optionally from a subdirectory).
@@ -145,13 +146,13 @@ Below is a categorized list of available API functions accessible through `imm`.
 ### 📁 File System
 
 - `imm.createFolder(parent, name)`  
-  Create a folder under a given path.
+  Create a folder under a given path, return the full path for folder or undefined if fail.
 
 - `imm.filePutContents(path, content)`  
   Write text to a file.
 
 - `imm.fileGetContents(path)`  
-  Read the content of a file.
+  Read the content of a file, return file content or undefined if fail.
 
 - `imm.openFile(path)`  
   Open file with the default OS app.
