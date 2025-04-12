@@ -295,7 +295,7 @@ function copyFile(sourcePath, destinationPath) {
 }
 ```
 
-> std functions are internally resolve with UWP wrappers so you can use them to any folder granted by the user
+> std functions are internally resolved with UWP wrappers so you can use them to any folder granted by the user
 
 ---
 
