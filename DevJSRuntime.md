@@ -73,9 +73,9 @@ to catch the exact issue always ensure to use try/catch for the part you need to
 
 var handle = null;
 try {
-  handle = imm.os.open(filename, imm.os.O_RDONLY);
+    handle = imm.os.open(filename, imm.os.O_RDONLY);
 } catch (e) {
-  console.error(e);
+    console.error(e);
 }
 
 ```
