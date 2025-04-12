@@ -225,6 +225,18 @@ Below is a categorized list of available API functions accessible through `imm`.
   Change ImMobile background.
 
   I forgot to apply constants replacement on `path` at this function so ensure to use proper full path
+  
+as solution for path constants you my do it like:
+
+```js
+var downloadsFolder = "$downloads";
+var bingWallpapers = "BingsWallpapers";
+
+// Create if not exists
+var folderPath = imm.createFolder(downloadsFolder, bingWallpapers);
+
+// Now you have full resolved path: folderPath 
+```
 
 ---
 
