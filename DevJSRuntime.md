@@ -45,7 +45,7 @@ imm.sleepAsync = async function(ms) {
 
 you don't have to do this it happens normally, 
 
-as you can see I shorten the way for timeout and sleep
+as you can see I shorten the way for timeout and sleep like `imm.sleepAsync` instead of `imm.os.sleepAsync`
 
 ---
 
