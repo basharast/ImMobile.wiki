@@ -113,7 +113,7 @@ Below is a categorized list of available API functions accessible through `imm`.
   `dest` expected as file name not a full path, file will be at downloads folder by default
 
 - `imm.getOnlineFileName(url, defaultName)`  
-  Get filename from a remote resource.
+  Get filename from a remote resource, it may return the string before '?' if fail, ensure to use your own way to cover fail case.
 
 - `imm.getResponse(url)`  
   Fetch a remote response as string, return the response or undefined if fail.
