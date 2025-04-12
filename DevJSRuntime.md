@@ -226,6 +226,10 @@ Below is a categorized list of available API functions accessible through `imm`.
 
   I forgot to apply constants replacement on `path` at this function so ensure to use proper full path
   
+
+### Path Issues
+Some functions like change background has no constants replacement, 
+
 as solution for path constants you my do it like:
 
 ```js
@@ -237,6 +241,11 @@ var folderPath = imm.createFolder(downloadsFolder, bingWallpapers);
 
 // Now you have full resolved path: folderPath 
 ```
+
+same goes for path parts, most functions do replace `/` by `\` for windows
+
+but some like background change don't, so ensure to use `\\` by default to avoid issues
+
 
 ---
 
