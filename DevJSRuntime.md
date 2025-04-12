@@ -23,7 +23,7 @@ await imm.sleepAsync(1000);
 
 > **Note:** The `imm` object in ImMobile contains `os` and `std` in [QuickJS-NG documentation](https://quickjs-ng.github.io/quickjs).
 
-by default ImMobile JSRuntime will load this part before your script
+By default ImMobile JSRuntime will load this part before your script
 ```js
 import * as std from "std";
 import * as os from "os";
