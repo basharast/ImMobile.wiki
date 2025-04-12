@@ -227,7 +227,9 @@ Below is a categorized list of available API functions accessible through `imm`.
   I forgot to apply constants replacement on `path` at this function so ensure to use proper full path
   
 
-### Path Issues
+---
+
+### 🔹 Path Issues
 Some functions like change background has no constants replacement, 
 
 as solution for path constants you my do it like:
