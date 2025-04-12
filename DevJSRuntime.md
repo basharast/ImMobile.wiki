@@ -187,7 +187,7 @@ Below is a categorized list of available API functions accessible through `imm`.
 - `imm.downloadResponse(url, dest)`  
   Download response to a file, unlike `quickDownload`, this silence download and doesn't generate unique files.
 
-  `dest` expected as full path, however seems it has bug, us `getResponse` and `filePutContents` for stable option
+  `dest` expected as full path, however seems it has bug
 
 - `imm.gitHubContent(user, repo, sub, callback)`  
   Load GitHub content (optionally from a subdirectory).
