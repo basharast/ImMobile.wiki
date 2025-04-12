@@ -49,11 +49,11 @@ as you can see I shorten the way for timeout and sleep like `imm.sleepAsync` ins
 
 ---
 
-## QuickJS-NG
+## 📘 QuickJS-NG
 
 Using `imm.os` or `imm.std` you can access to the functions that integrated with QuickJS-NG runtime
 
-## Reset Runtime
+## 🔄 Reset Runtime
 
 It's very recommeneded to reset the runtime for your script before start using this code
 
@@ -63,7 +63,7 @@ imm.resetRuntime();
 
 Check [this file](https://github.com/basharast/ImMobile/blob/main/library/scripts/jsDemo.js) for more examples
 
-## Exceptions
+## 🧰 Exceptions
 
 ImMobile Runtime may not always throw exceptions for the script, so you mostly may not see error in the console
 
