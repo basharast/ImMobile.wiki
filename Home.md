@@ -20,7 +20,7 @@ Welcome to the ImMobile wiki!
 - 🔌 [Extensions (Addons)](https://github.com/basharast/ImMobile/wiki/Extensions)  
 - 🧰 [Misc (Tools and more)](https://github.com/basharast/ImMobile/wiki/Misc)  
 
-## 🛠️ Issues
+## 🛠️ Tips
 
 <details>
   <summary><strong>Fixing Low Quality (Click Here)</strong></summary>
@@ -37,6 +37,20 @@ https://github.com/user-attachments/assets/9f0c7eeb-746b-4a44-bada-6fd4131710c7
 https://github.com/user-attachments/assets/fec4877e-fdb3-4693-81d6-5457fa0d3407
 
 </details>
+
+<details>
+  <summary><strong>Manage Packages (Click Here)</strong></summary>
+  <br>
+Install Example
+
+https://github.com/user-attachments/assets/ee5a5d8f-0d5d-48e2-81f9-c4102484692d
+
+Register Example
+
+https://github.com/user-attachments/assets/7ea11965-e975-4bc6-b083-0547a2fb9b12
+
+</details>
+
 
 ## 🧪 Development
 
