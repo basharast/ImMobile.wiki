@@ -211,7 +211,7 @@ Below is a categorized list of available API functions accessible through `imm`.
 
 ### 📁 File System
 
-> Note that you can check [QuickJS-NG Docs](https://quickjs-ng.github.io/quickjs/stdlib) for more functions
+> Note that you can check std [QuickJS-NG Docs](https://quickjs-ng.github.io/quickjs/stdlib) for more functions
 
 - `imm.createFolder(parent, name)`  
   Create a folder under a given path, return the full path for folder or undefined if fail.
@@ -260,6 +260,42 @@ function isFileExists(filePath) {
 	return true;
 }
 ```
+
+same goes for example to make copy function
+
+```js
+function copyFile(sourcePath, destinationPath) {
+	const { open, close, read, write, O_RDONLY, O_WRONLY, O_CREAT, O_TRUNC } = imm.os;
+
+	const BUFFER_SIZE = 1024;
+	const rawBuffer = new ArrayBuffer(BUFFER_SIZE);
+
+	const sourceFd = open(sourcePath, O_RDONLY);
+	if (sourceFd < 0) {
+		throw new Error(`Failed to open source file: ${sourcePath}`);
+	}
+
+	const destFd = open(destinationPath, O_WRONLY | O_CREAT | O_TRUNC);
+	if (destFd < 0) {
+		close(sourceFd);
+		throw new Error(`Failed to open/create destination file: ${destinationPath}`);
+	}
+
+	try {
+		let bytesRead;
+		while ((bytesRead = read(sourceFd, rawBuffer, 0, BUFFER_SIZE)) > 0) {
+			write(destFd, rawBuffer, 0, bytesRead);
+		}
+	} finally {
+		close(sourceFd);
+		close(destFd);
+	}
+
+	console.log('File copied successfully.');
+}
+```
+
+> std functions are internally resolve with UWP wrappers so you can use them to any folder granted by the user
 
 ---
 
