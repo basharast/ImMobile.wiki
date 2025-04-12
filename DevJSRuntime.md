@@ -255,6 +255,8 @@ function isFileExists(filePath) {
 	if (handle < 0) {
 		return false;
 	}
+
+        imm.os.close(handle);
 	return true;
 }
 ```
