@@ -173,6 +173,8 @@ Below is a categorized list of available API functions accessible through `imm`.
 
 ### 📁 File System
 
+> Note that you can check [QuickJS-NG Docs](https://quickjs-ng.github.io/quickjs/stdlib) for more functions
+
 - `imm.createFolder(parent, name)`  
   Create a folder under a given path, return the full path for folder or undefined if fail.
 
