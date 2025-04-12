@@ -153,9 +153,9 @@ Below is a categorized list of available API functions accessible through `imm`.
   Open a URL in the default browser.
 
 - `imm.quickDownload(url, dest)`  
-  Download a file quickly to `dest`.
+  Download a file quickly to `dest`, note that this function generate unique files, doesn't replace.
   
-  `dest` expected as file name/sub path not a full path, file will be at downloads folder by default
+  `dest` expected as file name/sub path not a full path, file will be at downloads folder by default, use `downloadResponse` for full path
 
 - `imm.getOnlineFileName(url, defaultName)`  
   Get filename from a remote resource, it may return the string before '?' if fail, ensure to use your own way to cover fail case.
@@ -164,9 +164,9 @@ Below is a categorized list of available API functions accessible through `imm`.
   Fetch a remote response as string, return the response or undefined if fail.
 
 - `imm.downloadResponse(url, dest)`  
-  Download response to a file.
+  Download response to a file, unlike `quickDownload`, this silence download and doesn't generate unique files.
 
-  `dest` expected as file name/sub path not a full path, file will be at downloads folder by default
+  `dest` expected as full path, however seems it has bug, us `getResponse` and `filePutContents` for stable option
 
 - `imm.gitHubContent(user, repo, sub, callback)`  
   Load GitHub content (optionally from a subdirectory).
