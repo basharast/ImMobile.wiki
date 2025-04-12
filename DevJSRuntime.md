@@ -174,7 +174,7 @@ Below is a categorized list of available API functions accessible through `imm`.
   Open a URL in the default browser.
 
 - `imm.quickDownload(url, dest)`  
-  Download a file quickly to `dest`, note that this function generate unique files, doesn't replace.
+  Download a file quickly to `dest`, note that this function generate unique files, doesn't replace, also it's not silence.
   
   `dest` expected as file name/sub path not a full path, file will be at downloads folder by default, use `downloadResponse` for full path
 
