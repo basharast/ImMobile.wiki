@@ -127,11 +127,11 @@ Some functions like change background has no constants replacement,
 as solution for path constants you my do it like:
 
 ```js
-var downloadsFolder = "$pics";
-var bingWallpapers = "BingsWallpapers";
+var downloadsFolder = "$downloads";
+var wallpapers = "Wallpapers";
 
 // Create if not exists
-var folderPath = imm.createFolder(downloadsFolder, bingWallpapers);
+var folderPath = imm.createFolder(downloadsFolder, wallpapers);
 
 // Now you have full resolved path: folderPath 
 ```
@@ -233,6 +233,31 @@ Below is a categorized list of available API functions accessible through `imm`.
 
 - `imm.zipFolder(folder, dest, callback)`  
   Zip folder with callback.
+
+
+### Example
+
+As example on how to use std library to make your own functions,
+
+as you see we don't have way to check is file exists, so we can make new helper
+
+```js
+function isFileExists(filePath) {
+	var handle = null;
+	try {
+		// Check if image already exists
+		handle = imm.os.open(filePath, imm.os.O_RDONLY);
+		console.log(handle);
+	} catch (e) {
+		console.error(e);
+	}
+
+	if (handle < 0) {
+		return false;
+	}
+	return true;
+}
+```
 
 ---
 
