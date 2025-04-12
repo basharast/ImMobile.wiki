@@ -127,7 +127,7 @@ Some functions like change background has no constants replacement,
 as solution for path constants you my do it like:
 
 ```js
-var downloadsFolder = "$downloads";
+var downloadsFolder = "$pics";
 var bingWallpapers = "BingsWallpapers";
 
 // Create if not exists
