@@ -63,6 +63,23 @@ imm.resetRuntime();
 
 Check [this file](https://github.com/basharast/ImMobile/blob/main/library/scripts/jsDemo.js) for more examples
 
+## Exceptions
+
+ImMobile Runtime may not always throw exceptions for the script, so you mostly may not see error in the console
+
+to catch the exact issue always ensure to use try/catch for the part you need to track
+
+```js
+
+var handle = null;
+try {
+  handle = imm.os.open(filename, imm.os.O_RDONLY);
+} catch (e) {
+  console.error(e);
+}
+
+```
+
 ## 🧩 Constant Substitutions
 
 JSRuntime supports special **string constants** that are auto-replaced with paths to relevant folders:
