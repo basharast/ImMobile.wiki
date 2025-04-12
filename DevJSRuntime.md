@@ -107,6 +107,8 @@ Below is a categorized list of available API functions accessible through `imm`.
 
 - `imm.quickDownload(url, dest)`  
   Download a file quickly to `dest`.
+  `dest` expected as file name not a full path, I forgot to support full path
+  your file will go to downloads folder by default
 
 - `imm.getOnlineFileName(url, defaultName)`  
   Get filename from a remote resource.
