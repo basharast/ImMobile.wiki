@@ -121,7 +121,7 @@ note that constants my not appear in the real full value in console but that's f
 
 ---
 
-### 🔹 Path Issues
+## 🔹 Path Issues
 Some functions like change background has no constants replacement, 
 
 as solution for path constants you my do it like:
