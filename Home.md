@@ -20,10 +20,6 @@ Welcome to the ImMobile wiki!
 - 🔌 [Extensions (Addons)](https://github.com/basharast/ImMobile/wiki/Extensions)  
 - 🧰 [Misc (Tools and more)](https://github.com/basharast/ImMobile/wiki/Misc)  
 
-## 🧪 Development
-
-- 🧬 [ImMobile Lab](https://github.com/basharast/ImMobile/wiki/ImLab)
-
 ## 🛠️ Issues
 
 <details>
@@ -41,3 +37,7 @@ https://github.com/user-attachments/assets/9f0c7eeb-746b-4a44-bada-6fd4131710c7
 https://github.com/user-attachments/assets/fec4877e-fdb3-4693-81d6-5457fa0d3407
 
 </details>
+
+## 🧪 Development
+
+- 🧬 [ImMobile Lab](https://github.com/basharast/ImMobile/wiki/ImLab)
