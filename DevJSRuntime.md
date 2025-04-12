@@ -108,7 +108,7 @@ Below is a categorized list of available API functions accessible through `imm`.
   Open a URL in the default browser.
 
 - `imm.quickDownload(url, dest)`  
-  Download a file quickly to `dest`, returns the full path if the downloaded file, or undefined if fail.
+  Download a file quickly to `dest`, returns the full path of the downloaded file, or undefined if fail.
   
   `dest` expected as file name not a full path, I forgot to support full path,
   file will be at downloads folder by default
