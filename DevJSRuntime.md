@@ -25,6 +25,16 @@ await imm.sleepAsync(1000);
 
 ---
 
+## Reset Runtime
+
+It's very recommeneded to reset the runtime for your script before start using this code
+
+```js
+imm.resetRuntime();
+```
+
+Check [this file](https://github.com/basharast/ImMobile/blob/main/library/scripts/jsDemo.js) for more examples
+
 ## 🧩 Constant Substitutions
 
 JSRuntime supports special **string constants** that are auto-replaced with paths to relevant folders:
