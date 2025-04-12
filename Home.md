@@ -62,6 +62,13 @@ https://github.com/user-attachments/assets/7ea11965-e975-4bc6-b083-0547a2fb9b12
 
 </details>
 
+<details>
+  <summary><strong>Download Extension (Click Here)</strong></summary>
+  <br>
+
+https://github.com/user-attachments/assets/55776ef2-7f9c-4280-9b45-8a0ad2df094b
+
+</details>
 
 ## 🧪 Development
 
