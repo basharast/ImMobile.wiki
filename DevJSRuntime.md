@@ -21,9 +21,37 @@ imm.setTimeout(startTest, 2500);
 await imm.sleepAsync(1000);
 ```
 
-> **Note:** The `imm` object in ImMobile is equivalent to `os` in [QuickJS-NG documentation](https://quickjs-ng.github.io/quickjs).
+> **Note:** The `imm` object in ImMobile contains `os` and `std` in [QuickJS-NG documentation](https://quickjs-ng.github.io/quickjs).
+
+by default ImMobile JSRuntime will load this part before your script
+```js
+import * as std from "std";
+import * as os from "os";
+imm.std = std;
+imm.os = os;
+
+imm.setTimeout = function(fun, delay) {
+    return imm.os.setTimeout(fun, delay);
+}
+
+imm.clearTimeout = function(id) {
+    return imm.os.clearTimeout(id);
+}
+
+imm.sleepAsync = async function(ms) {
+    return await imm.os.sleepAsync(ms);
+}
+```
+
+you don't have to do this it happens normally, 
+
+as you can see I shorten the way for timeout and sleep
 
 ---
+
+## QuickJS-NG
+
+Using `imm.os` or `imm.std` you can access to the functions that integrated with QuickJS-NG runtime
 
 ## Reset Runtime
 
