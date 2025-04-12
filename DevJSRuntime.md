@@ -61,7 +61,7 @@ It's very recommeneded to reset the runtime for your script before start using t
 imm.resetRuntime();
 ```
 
-Check [this file](https://github.com/basharast/ImMobile/blob/main/library/scripts/jsDemo.js) for more examples
+Check [JS Demos](https://github.com/basharast/ImMobile/tree/main/development/JSDemos) for more examples
 
 ## 🧰 Exceptions
 
