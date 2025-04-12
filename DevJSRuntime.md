@@ -295,7 +295,11 @@ function copyFile(sourcePath, destinationPath) {
 }
 ```
 
-keep in mind for std functions to work user must have build 14393+
+keep in mind for std functions to work user must have one of:
+
+- Build 14393+ 
+- Path is LocalState
+- Root Access
 
 > std functions are internally resolved with UWP wrappers so you can use them to any folder granted by the user
 
