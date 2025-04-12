@@ -245,7 +245,7 @@ as you see we don't have way to check is file exists, so we can make new helper
 function isFileExists(filePath) {
 	var handle = null;
 	try {
-		// Check if image already exists
+		// Check if file already exists
 		handle = imm.os.open(filePath, imm.os.O_RDONLY);
 		console.log(handle);
 	} catch (e) {
