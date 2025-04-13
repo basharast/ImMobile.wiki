@@ -208,7 +208,7 @@ It’s fast, lightweight, and far easier to use than C++ for small tweaks.
 
 ## 🖼️ Image Loading & EXIF Hell
 
-I added background image support and suddenly... **camera photos were flipped**.
+I added wallpaper image support and suddenly... **camera photos were flipped**.
 
 Turns out: EXIF Orientation is a thing.
 
