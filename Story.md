@@ -26,6 +26,13 @@ That was the vision.
 
 ---
 
+This was the first screenshot debug test of NTU (ImMobile)
+
+![photo_2024-02-15_16-03-59](https://github.com/user-attachments/assets/4dcd9f45-bdea-4683-9943-cca21bd8a587)
+
+
+---
+
 # 🧱 The Development Journey
 
 Let me take you through the biggest pain points I encountered, the decisions I made, and the stuff that just wouldn’t work until it finally did.
