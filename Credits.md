@@ -47,6 +47,7 @@
 - [Sean Barrett (stb_image)](https://github.com/nothings/stb)  
 - [Ben Strasser (csv-parser)](https://github.com/ben-strasser/fast-cpp-csv-parser)  
 - [Brodie Thiesfield (SimpleIni)](https://github.com/brofield/simpleini)  
+- [Niels Lohmann (JSON)](https://github.com/nlohmann/json)
 - [litehtml (Lightweight HTML)](https://github.com/litehtml/litehtml)  
 - [bellard (quickjs)](https://bellard.org/quickjs)  
 - [quickjs-ng (quickjs)](https://github.com/quickjs-ng/quickjs)  
