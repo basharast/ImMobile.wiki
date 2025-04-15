@@ -20,7 +20,7 @@ there are more things to do for JSRuntime & Extensions:
 - Scripts don't have way to unload them self
 
 ### Extensions
-- There no way to draw window over UI while Extension GUI off
+- There is no way to draw window over UI while Extension GUI off
 - Override UI element don't help in this case (Related to above)
 - We should make C/C++ rich bridge to be used in `.c`, `.cpp` files
 - Extension should be able to unload it self 
