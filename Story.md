@@ -125,7 +125,7 @@ A huge thanks to BalazsJako — this widget saved me.
 
 ## 🧩 Tabs, Scaling, and Layout
 
-Tabs needed tap support — hover doesn’t exist on mobile.
+Tabs needed tap (hover, click) support — hover doesn’t exist on mobile.
 I made a system to switch tabs on tap (technically "hovered").
 
 DPI scaling? The usual nightmare. Every device had its own multiplier.
