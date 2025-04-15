@@ -88,3 +88,16 @@ ImMobile also provides detailed information about your device, including:
 This info can be helpful for diagnostics, optimization, or debugging your environment.
 
 ---
+
+# ⚡ URI Integration
+
+ImMobile support 2 URI types:
+
+- `imm:` which usually sent to extensions
+- `imma:` invoke ImMobile download service
+
+so if you want to download file using ImMobile add `imma:` before the link then press enter
+
+it will start ImMobile then you will see download dialog popup.
+
+---
