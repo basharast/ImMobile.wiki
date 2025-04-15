@@ -228,6 +228,18 @@ This template demonstrates how to use the available APIs with real use cases.
 
 ---
 
+## API Providers
+
+As non-cpp expert, I may built this in odd way for cpp developers
+
+so you cannot include `ImmApiProvider.h` in you `.cpp` files directly
+
+as solution I have provided some helpful APIs, storage and log ones specifically at `ImmApiProviderBridge.h`
+
+you can include this file and access to the APIs, if you want more you can simply expose more.
+
+---
+
 # 🧩 ImMobile Extensions APIs
 
 This documentation provides an overview of the available API functions in the `Imm` namespace used by ImMobile extensions. 
