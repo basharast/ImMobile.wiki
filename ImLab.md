@@ -33,4 +33,5 @@ there are more things to do for JSRuntime & Extensions:
 - Make cloud browse window based instead of popup
 - Add extensions permissions engine
 - Add support for 7z,rar..etc
+- Long press on quick image preview calling context 
 - Image viewer (standalone) zoom  need fix (the one in files browser stable)
