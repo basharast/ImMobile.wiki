@@ -229,10 +229,10 @@ Below is a categorized list of available API functions accessible through `imm`.
   Reveal folder in OS file explorer.
 
 - `imm.unZip(file, dest, callback)`  
-  Unzip archive with callback.
+  Unzip archive with callback -> `callback(state, output)`.
 
 - `imm.zipFolder(folder, dest, callback)`  
-  Zip folder with callback.
+  Zip folder with callback -> `callback(state, output)`.
 
 
 ### Example
