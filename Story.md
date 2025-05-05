@@ -30,6 +30,14 @@ This was the first screenshot debug test of NTU (ImMobile)
 
 ![photo_2024-02-15_16-03-59](https://github.com/user-attachments/assets/4dcd9f45-bdea-4683-9943-cca21bd8a587)
 
+## Windows 8.1 
+It was also planned to build NTU for Windows 8.1 / Mobile
+
+but due to the lack of time this was halted and delayed for unknown time
+
+
+https://github.com/user-attachments/assets/f86cf92d-b84f-4c85-b172-9e89a890608f
+
 
 ---
 
