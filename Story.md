@@ -59,6 +59,8 @@ This was the first screenshot debug test of NTU (ImMobile)
 
 ![photo_2024-02-15_16-03-59](https://github.com/user-attachments/assets/4dcd9f45-bdea-4683-9943-cca21bd8a587)
 
+at this moment I got that dialog and touch-pad..etc I though all will be easy and quick lol.
+
 ## Windows 8.1 
 I had 2 projects coding on them in the same time, the main one Windows 10 (WinRT) and NTU for Windows 8.1 / Mobile (CX)
 
