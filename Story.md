@@ -16,14 +16,6 @@ UWP has been incredibly limiting—especially on older Windows devices that were
 
 Microsoft’s main direction has been pushing .NET and XAML, shifting app dependencies from OS-level libraries to frameworks. As a result, we ended up with apps that were completely incompatible with older Windows builds (14393 and below). I constantly ran into situations where even small XAML components would break entire apps, and there were no known fixes for the compatibility issues.
 
-I spent years fixing and completing UWP apps for ARM32 that were abandoned by other developers.
-
-Some of those efforts felt like a waste of time, especially with GPL-licensed projects where some owners were skeptical, thinking I was doing it for profit.
-
-Others, like Kodi, PPSSPP, and RetroArch, had supportive friendly owners which pushed me to contribute to the original projects.
-
-However, performance was always an issue. Kodi, for instance, was the heaviest of them all.
-
 Most apps perform general DPI calculations, which result in oversized frame rendering on weak SoCs. Porting them into a XAML-based UI made things worse. Older Windows builds had memory leaks in some components, making the app progressively heavier the longer it ran.
 
 To make matters worse, newer XAML libraries demanded significantly more system resources.
@@ -31,6 +23,14 @@ To make matters worse, newer XAML libraries demanded significantly more system r
 Even more complicated was trying to port apps like WUT (Windows Universal Tool) to Windows 8.1 using C#/XAML—it was nearly impossible.
 
 Some essential .NET libraries were simply unavailable. I couldn’t even get a basic HTTP client working. Whether that was my fault or not, I didn’t face such issues with my ImMobile projects, which used C++/DirectX/ImGui.
+
+I spent years fixing and completing UWP apps for ARM32 that were abandoned by other developers.
+
+Some of those efforts felt like a waste of time, especially with GPL-licensed projects where some owners were skeptical, thinking I was doing it for profit.
+
+Others, like Kodi, PPSSPP, and RetroArch, had supportive friendly owners which pushed me to contribute to the original projects.
+
+However, performance was always an issue. Kodi, for instance, was the heaviest of them all.
 
 Look—I get it. No one owns a GPL project. But amid all these struggles and working a full-time job, I just couldn’t keep up.
 
