@@ -12,17 +12,46 @@ This project is powered by **C++** and **ImGui** — a combination chosen for ra
 
 ## 🚀 The Idea Behind NTU
 
-The motivation was simple: UWP is incredibly limiting, especially on older Windows Phone devices. Users stuck with only UWP support couldn't run advanced apps.
+UWP has been incredibly limiting—especially on older Windows devices that were forced to use it exclusively.
 
-.NET/XAML? Way too slow, and worst of all, **completely incompatible with older builds** (14393 and below). I kept running into situations where even minor parts of XAML broke entire apps.
+Microsoft’s main direction has been pushing .NET and XAML, shifting app dependencies from OS-level libraries to frameworks. As a result, we ended up with apps that were completely incompatible with older Windows builds (14393 and below). I constantly ran into situations where even small XAML components would break entire apps, and there were no known fixes for the compatibility issues.
 
-So I decided: let's do it differently.
+I spent years fixing and completing UWP apps for ARM32 that were abandoned by other developers.
 
-- Build a strong base focused on **compatibility**.
-- Make it C++-friendly.
-- Let others focus on logic, while **NTU handles the heavy lifting of UI, access, and touch**.
+Some of those efforts felt like a waste of time, especially with GPL-licensed projects where some owners were skeptical, thinking I was doing it for profit.
 
-That was the vision.
+Others, like Kodi, PPSSPP, and RetroArch, had supportive friendly owners which pushed me to contribute to the original projects—thos.
+
+However, performance was always an issue. Kodi, for instance, was the heaviest of them all.
+
+Most apps perform general DPI calculations, which result in oversized frame rendering on weak SoCs. Porting them into a XAML-based UI made things worse. Older Windows builds had memory leaks in some components, making the app progressively heavier the longer it ran.
+
+To make matters worse, newer XAML libraries demanded significantly more system resources.
+
+Even more complicated was trying to port apps like WUT (Windows Universal Tool) to Windows 8.1 using C#/XAML—it was nearly impossible.
+
+Some essential .NET libraries were simply unavailable. I couldn’t even get a basic HTTP client working. Whether that was my fault or not, I didn’t face such issues with my ImMobile projects, which used C++/DirectX/ImGui.
+
+Look—I get it. No one owns a GPL project. But amid all these struggles and working a full-time job, I just couldn’t keep up.
+
+Some project owners didn’t seem to grasp the reality of investing precious time into legacy support. It’s a huge risk—your ideas and your work are out there in public, and we have 0% protection for even a single line of it.
+
+That’s when I started to appreciate the MIT license. It promotes transparency and goodwill, but also encourages responsibility.
+
+So, what now?
+The only real solution is to build your own thing—something based solely on what’s necessary, leaving behind the outdated environment.
+
+Originally, I never imagined it would grow this large. My initial idea was just to create a simple grid with a click-and-show window.
+
+But it turns out, building an environment—especially using my own complex calculation methods—was far more challenging.
+
+Since I taught myself C/C++, I knew that any project I create should be:
+
+- C++-friendly and easy to use
+
+- Allow others to focus on logic, while NTU handles the heavy lifting: UI, system access, and touch input
+
+That was—and still is—the vision.
 
 ---
 
@@ -32,8 +61,6 @@ This was the first screenshot debug test of NTU (ImMobile)
 
 ## Windows 8.1 
 It was also planned to build NTU for Windows 8.1 / Mobile
-
-but due to the lack of time this was halted and delayed for unknown time
 
 
 https://github.com/user-attachments/assets/f86cf92d-b84f-4c85-b172-9e89a890608f
