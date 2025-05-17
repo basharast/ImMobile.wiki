@@ -60,11 +60,15 @@ This was the first screenshot debug test of NTU (ImMobile)
 ![photo_2024-02-15_16-03-59](https://github.com/user-attachments/assets/4dcd9f45-bdea-4683-9943-cca21bd8a587)
 
 ## Windows 8.1 
-It was also planned to build NTU for Windows 8.1 / Mobile
+I had 2 projects coding on them in the same time, the main one Windows 10 (WinRT) and NTU for Windows 8.1 / Mobile (CX)
 
 
 https://github.com/user-attachments/assets/f86cf92d-b84f-4c85-b172-9e89a890608f
 
+
+Generally after setting the bases during the early development I put 8.1 version on hold to boost the main one
+
+it's hard and very much time consuming.. later it took nearly 30 days to port the whole thing to 8.1 with more challenging issues.
 
 ---
 
