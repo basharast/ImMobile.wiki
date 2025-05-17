@@ -1,7 +1,5 @@
 Welcome to the ImMobile wiki!
 
-> After I wrote those documents I improved them with ChatGPT + grammar checking since English isn't my main language, if you found any issue please let me know
-
 # 📁 Directory
 
 ## 📖 General
