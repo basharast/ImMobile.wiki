@@ -159,9 +159,25 @@ in my WUT app I had to make deep conditions for pages navigation, this sounds ba
 
 but as user experience it's much better than the regular page navigation and caching system
 
-same goes here, I believe OS such as Android or iOS has their own deep calculations based on studies to perform the best touch behavior
+same goes here, I believe OS such as Android or iOS has their own deep calculations based on studies to perform the best touch behavior and it doesn't happen as auto trigger for event action.
 
-and it doesn't happen as auto trigger for event action.
+Another example on the wide cases touch may cause.. the input pane (touch keyboard) behavior
+
+the be basic one is when you touch on input it should popup, when touching outside it should go
+
+but there are some cases I don't want it to popup because I didn't initially touch the input it just my finger got released over it after scrolling
+
+same goes for the bottom bar I didn't meant to touch the start menu I was just scrolling horizontally and ended a bit over the start menu
+
+it happens quick but generally will trigger unwanted thing, 
+
+the opposite exists always like in the terminal I want to copy text but keep the keyboard visible because I'm still working and typing.. so you ended up making different behavior for each case
+
+also the menus and sub menus, in vertical case, the sub menu may appear above the main one which is right under your first touch
+
+and because there is release delay resolver you get the sub menu click as well lol.
+
+anyway this much headache if I want to explain every point, but it kind of stuff I like to solve and nearly got fine behavior.
 
 ---
 
