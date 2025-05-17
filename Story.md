@@ -132,7 +132,7 @@ I added:
 - Async loading
 - Basic file operations (copy, delete, rename)
 
-Much more fixes/additions due to the environment that I cannot remember
+Much more fixes/additions due to the environment that I cannot remember.
 
 ---
 
