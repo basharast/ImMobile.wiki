@@ -169,7 +169,7 @@ same goes here, I believe OS such as Android or iOS has their own deep calculati
 
 Another example on the wide cases touch may cause.. the input pane (touch keyboard) behavior
 
-the be basic one is when you touch on input it should popup, when touching outside it should go
+the basic one is when you touch on input it should popup, when touching outside it should go
 
 but there are some cases I don't want it to popup because I didn't initially touch the input it just my finger got released over it after scrolling
 
