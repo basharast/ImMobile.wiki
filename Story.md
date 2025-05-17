@@ -115,7 +115,13 @@ This part of the project was long, difficult, and time-consuming. I had to dive 
 
 ### File Browser
 
-I didn’t want to use the UWP file picker, so I started with [ImFileDialog](https://github.com/dfranx/ImFileDialog). But I had to heavily modify it.
+UWP apps has pause behavior when something else got focus, so a picker would pause the app/threads/render until you pick an item
+
+bugs always expected, the files picker may close while choosing file, good luck cause the app will crash if the developer didn't handle that.
+
+beside what's better than the old way, pick files in place, also manage them.. why not?
+
+so I started with [ImFileDialog](https://github.com/dfranx/ImFileDialog). But I had to heavily modify it.
 
 - On vertical mobile screens, the dialog looked unusable.
 - Touch keyboard popped up and covered half the UI.
@@ -125,6 +131,8 @@ I added:
 - File previews
 - Async loading
 - Basic file operations (copy, delete, rename)
+
+Much more fixes/additions due to the environment that I cannot remember
 
 ---
 
