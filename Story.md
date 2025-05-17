@@ -132,6 +132,12 @@ I added:
 
 Much more fixes/additions due to the environment that I cannot remember.
 
+There is the navigation part was one of the annoying things, on touch I don't like the touch and open directly
+
+nor double tap (even it included and works now) because due to frame rate differ and the speed of taps it doesn't always goes as expected
+
+so I had to make the left side (icon) as button to click and open the context menu, much easier and stable.
+
 ---
 
 ## ✋ Touch Handling
