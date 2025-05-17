@@ -151,6 +151,18 @@ Touch rules became an **entire engine of its own**.
 
 Still not perfect, but after all the headaches, I’d say it works **70% correctly**.
 
+I always believe that there is no fancy recipe that can solve everything
+
+you must at some point calculate and emulate behavior manually
+
+in my WUT app I had to make deep conditions for pages navigation, this sounds bad idea?
+
+but as user experience it's much better than the regular page navigation and caching system
+
+same goes here, I believe OS such as Android or iOS has their own deep calculations based on studies to perform the best touch behavior
+
+and it doesn't happen as auto trigger for event action.
+
 ---
 
 ## 🪟 The Windowing System
