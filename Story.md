@@ -20,7 +20,7 @@ I spent years fixing and completing UWP apps for ARM32 that were abandoned by ot
 
 Some of those efforts felt like a waste of time, especially with GPL-licensed projects where some owners were skeptical, thinking I was doing it for profit.
 
-Others, like Kodi, PPSSPP, and RetroArch, had supportive friendly owners which pushed me to contribute to the original projects—thos.
+Others, like Kodi, PPSSPP, and RetroArch, had supportive friendly owners which pushed me to contribute to the original projects.
 
 However, performance was always an issue. Kodi, for instance, was the heaviest of them all.
 
