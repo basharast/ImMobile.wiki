@@ -22,7 +22,7 @@ To make matters worse, newer XAML libraries demanded significantly more system r
 
 Even more complicated was trying to port apps like WUT (Windows Universal Tool) to Windows 8.1 using C#/XAML—it was nearly impossible.
 
-Some essential .NET libraries were simply unavailable. I couldn’t even get a basic HTTP client working. Whether that was my fault or not, I didn’t face such issues with my ImMobile projects, which used C++/DirectX/ImGui.
+Some essential .NET libraries were simply unavailable. I couldn’t even get a basic HTTP client working. Whether that was my fault or not, I didn’t face such issues with my ImMobile project, which used C++/DirectX/ImGui.
 
 I spent years fixing and completing UWP apps for ARM32 that were abandoned by other developers.
 
