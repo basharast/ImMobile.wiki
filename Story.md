@@ -80,17 +80,38 @@ Let me take you through the biggest pain points I encountered, the decisions I m
 
 Each section here is a chapter of what was happening *behind the scenes*.
 
+---
+
 ## 📂 Storage Access
 
-The first wall I hit? **UWP file access**. Especially for builds older than 14393. 
+The first major hurdle I hit? **UWP file access**—especially on Windows builds older than 14393.
 
-Microsoft allowed `HANDLE` access from 14393 onward. Anything older? You’re on your own.
+Microsoft only allowed `HANDLE`-based access starting from build 14393. Anything older than that? You're pretty much on your own.
 
-So I had to write two code paths:
-- One for builds **below 14393**
-- Another for **14393 and up**
+So I had to implement two separate code paths:
 
-Some older builds wouldn’t even let me read files the user selected. I had to create weird workarounds. I had experience from a past UWP storage project, and that helped — a lot.
+* One for builds **below 14393**
+* Another for builds **14393 and above**
+
+And the further back you go, the worse it gets. I had to come up with some really strange workarounds. Thankfully, I had prior experience from an earlier UWP storage project—that helped a lot.
+
+Still, of course… it never goes smoothly.
+
+In this kind of situation, you end up doing exactly what you were trying to avoid.
+
+What does that mean?
+
+It means you have to fall back to the basics—the old-school, legacy way of handling files. That means using things like `fopen`, `fread`, `fwrite`, and other file stream functions.
+
+Most C/C++ codebases use those anyway. Some fall back to `HANDLE` (like `libzip`), but a 90% working solution is always better than something completely broken.
+
+So I built a full emulation layer for `fopen`, `fread`, `fwrite`, and more, based on a fake `FILE*` wrapper that behaves just like the standard C API.
+
+It was anything but easy—especially for the functions that involve formatted output. I ran into weird issues that forced me to manually parse format strings.
+
+This part of the project was long, difficult, and time-consuming. I had to dive deep and understand how each stream function really works—the exact kind of low-level detail I always avoided every time I saw those functions in a library.
+
+---
 
 ### File Browser
 
