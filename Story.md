@@ -234,6 +234,24 @@ To better control performance and behavior, I also added **custom ImGui flags**:
 * `Render30FPS` — useful for heavy-content windows that don’t need 60fps updates.
 * `TouchPad` — allows touchpad to render over a window that has this flag only.
 
+There is also the annoying touch keyboard part.
+
+When we focus an input, the touch keyboard should popup, now if the input at the top it's perfect
+
+but if we have it below the center of the screen then it will be blocked, that for vertical mode (don't ask about horizontal cause it's even worse)
+
+to fix that, we should ensure that the selected input pushed up to the visible area, but it's not simple as it sounds
+
+you have to adjust the whole window size to the edge of the touch keyboard, then scroll to show the input in optimal location
+
+this workaround was 90% good after many many calculations, since a lot of things can interrupt the touch keyboard and hide it
+
+so you have to set things back.
+
+in Android as example and to avoid that usually the input get full window with only the input and the keyboard so the layout will remain as is..
+
+I did that in the hex editor, sounds much better for complicated cases and may make it as option to be default so a input dialog will popup to update the selected input text.
+
 Overall, it’s been a deep dive into UI architecture. There’s no one-size-fits-all solution — everything had to be carefully calculated and emulated to achieve the desktop-style behavior I wanted, especially on mobile and touch-based platforms.
 
 
