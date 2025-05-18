@@ -249,9 +249,23 @@ First, you need to resize the window layout to fit within the available space ab
 
 After many calculations, I got this workaround to work about 90% reliably. But it was a challenge, because any interaction — even a small one — could dismiss the keyboard unexpectedly, which meant everything had to revert gracefully.
 
+<details>
+  <summary><strong>Example (Click Here)</strong></summary>
+  <br>
+<p><img src="https://github.com/user-attachments/assets/247e720f-5919-4aae-b697-66225e99d3a6"/></p>
+  
+</details>
+
 On Android, this problem is often avoided by presenting the input in a dedicated fullscreen layout, showing only the keyboard and the input field. This keeps the rest of the UI untouched and predictable.
 
 I followed a similar approach in the hex editor: when editing an input, a separate dialog pops up specifically for that field. It's much cleaner for complex input cases, and I’m considering making it the default behavior — where a floating input dialog appears when you tap to edit text, ensuring a smoother and more consistent experience.
+
+<details>
+  <summary><strong>Example (Click Here)</strong></summary>
+  <br>
+<p><img src="https://github.com/user-attachments/assets/4bcb26d8-0112-494b-a70b-91b89a158bc1"/></p>
+  
+</details>
 
 Overall, it’s been a deep dive into UI architecture. There’s no one-size-fits-all solution — everything had to be carefully calculated and emulated to achieve the desktop-style behavior I wanted, especially on mobile and touch-based platforms.
 
