@@ -239,8 +239,6 @@ To better control performance and behavior, I also added **custom ImGui flags**:
 
 There is also the annoying touch keyboard part.
 
-And then there's the infamous touch keyboard.
-
 When an input field is focused, the touch keyboard should pop up. That works perfectly — as long as the input is near the top of the screen.
 
 But if the input is located below the center, it gets completely blocked — especially in vertical orientation (don’t even ask about horizontal mode... it's worse).
