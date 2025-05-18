@@ -234,23 +234,26 @@ To better control performance and behavior, I also added **custom ImGui flags**:
 * `Render30FPS` — useful for heavy-content windows that don’t need 60fps updates.
 * `TouchPad` — allows touchpad to render over a window that has this flag only.
 
+
+### Input Pane Issue
+
 There is also the annoying touch keyboard part.
 
-When we focus an input, the touch keyboard should popup, now if the input at the top it's perfect
+And then there's the infamous touch keyboard.
 
-but if we have it below the center of the screen then it will be blocked, that for vertical mode (don't ask about horizontal cause it's even worse)
+When an input field is focused, the touch keyboard should pop up. That works perfectly — as long as the input is near the top of the screen.
 
-to fix that, we should ensure that the selected input pushed up to the visible area, but it's not simple as it sounds
+But if the input is located below the center, it gets completely blocked — especially in vertical orientation (don’t even ask about horizontal mode... it's worse).
 
-you have to adjust the whole window size to the edge of the touch keyboard, then scroll to show the input in optimal location
+To fix this, the input field needs to be scrolled into the visible area, above the keyboard. But that’s not as straightforward as it sounds.
 
-this workaround was 90% good after many many calculations, since a lot of things can interrupt the touch keyboard and hide it
+First, you need to resize the window layout to fit within the available space above the keyboard. Then, you have to scroll just the right amount to make the selected input fully visible — ideally, centered within the new viewable area.
 
-so you have to set things back.
+After many calculations, I got this workaround to work about 90% reliably. But it was a challenge, because any interaction — even a small one — could dismiss the keyboard unexpectedly, which meant everything had to revert gracefully.
 
-in Android as example and to avoid that usually the input get full window with only the input and the keyboard so the layout will remain as is..
+On Android, this problem is often avoided by presenting the input in a dedicated fullscreen layout, showing only the keyboard and the input field. This keeps the rest of the UI untouched and predictable.
 
-I did that in the hex editor, sounds much better for complicated cases and may make it as option to be default so a input dialog will popup to update the selected input text.
+I followed a similar approach in the hex editor: when editing an input, a separate dialog pops up specifically for that field. It's much cleaner for complex input cases, and I’m considering making it the default behavior — where a floating input dialog appears when you tap to edit text, ensuring a smoother and more consistent experience.
 
 Overall, it’s been a deep dive into UI architecture. There’s no one-size-fits-all solution — everything had to be carefully calculated and emulated to achieve the desktop-style behavior I wanted, especially on mobile and touch-based platforms.
 
