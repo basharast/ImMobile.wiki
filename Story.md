@@ -232,7 +232,7 @@ To better control performance and behavior, I also added **custom ImGui flags**:
 
 * `RenderAlways` — forces a window to render even when inactive.
 * `Render30FPS` — useful for heavy-content windows that don’t need 60fps updates.
-* `TouchPad` — allows elements like touchpads to render over a window without blocking other inputs.
+* `TouchPad` — allows touchpad to render over a window that has this flag only.
 
 Overall, it’s been a deep dive into UI architecture. There’s no one-size-fits-all solution — everything had to be carefully calculated and emulated to achieve the desktop-style behavior I wanted, especially on mobile and touch-based platforms.
 
