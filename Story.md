@@ -265,6 +265,8 @@ After many calculations, I got this workaround to work about 90% reliably. But i
   
 </details>
 
+This one of the reasons you would see files browser fields at the top.
+
 On Android, this problem is often avoided by presenting the input in a dedicated fullscreen layout, showing only the keyboard and the input field. This keeps the rest of the UI untouched and predictable.
 
 I followed a similar approach in the hex editor: when editing an input, a separate dialog pops up specifically for that field. It's much cleaner for complex input cases, and I’m considering making it the default behavior — where a floating input dialog appears when you tap to edit text, ensuring a smoother and more consistent experience.
