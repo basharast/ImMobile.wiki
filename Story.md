@@ -145,46 +145,43 @@ The solution? I made the left-side icon act as a button that opens a context men
 
 ## ✋ Touch Handling
 
-I thought touch would be simple. One tap = one event, right?
+I used to think touch input would be simple. One tap = one event, right?
 
-Nope. It was one of the hardest parts.
+Nope. It turned out to be one of the hardest parts.
 
-I had to analyze touches over **multiple frames**. Imagine this:
-- One tap = maybe scroll.
-- One tap + hold = maybe context menu.
-- Two fingers = maybe zoom.
+Handling touch properly meant analyzing input across multiple frames. For example:
 
-Delays, offsets, visibility — everything had to be accounted for. Even the angle of your finger blocking the view mattered.
+- One tap? Might be a scroll.
 
-Touch rules became an **entire engine of its own**.
+- Tap and hold? Maybe it's a context menu.
 
-Still not perfect, but after all the headaches, I’d say it works **70% correctly**.
+- Two fingers? Possibly a zoom gesture.
 
-I always believe that there is no fancy recipe that can solve everything
+I had to account for delays, offsets, visibility, and even the angle of your finger — because it can block what you're interacting with.
 
-you must at some point calculate and emulate behavior manually
+Touch behavior became an entire engine of its own.
 
-in my WUT app I had to make deep conditions for pages navigation, this sounds bad idea?
+It’s still not perfect, but after a lot of pain, I’d say it works around 70% correctly.
 
-but as user experience it's much better than the regular page navigation and caching system
+I’ve always believed: there’s no magic or “universal” solution to this stuff. At some point, you have to simulate the behavior manually, and handle it case by case.
 
-same goes here, I believe OS such as Android or iOS has their own deep calculations based on studies to perform the best touch behavior and it doesn't happen as auto trigger for event action.
+In my WUT app, I had to write deep conditional logic just to handle navigation between pages. It may sound like a bad idea, but from a user experience perspective, it’s far better than relying on standard page navigation/caching systems.
 
-Another example on the wide cases touch may cause.. the input pane (touch keyboard) behavior
+Same applies here — I’m sure platforms like Android and iOS have deeply researched and highly tuned engines to interpret touch behavior. It’s not just "tap → event" — there’s a lot going on under the hood.
 
-the basic one is when you touch on input it should popup, when touching outside it should go
+Another tricky example: the touch keyboard (input pane).
 
-but there are some cases I don't want it to popup because I didn't initially touch the input it just my finger got released over it after scrolling
+In theory, when you tap an input field, it should open. And when you tap outside, it should close.
 
-same goes for the bottom bar I didn't meant to touch the start menu I was just scrolling horizontally and ended a bit over the start menu
+But in practice? Sometimes I don’t want it to open — like when I was scrolling and my finger just happened to lift off over an input field. Same with the start menu — I wasn’t trying to open it; I was just scrolling horizontally and landed over it by accident.
 
-it happens quick but generally will trigger unwanted thing, specifically there are some parts of the UI has `NoInput` flags to avoid losing the focus when they get touched, so I usually calculate the touch point and the position of those items to detect whether they need to be clicked (simulated) this increased the problem in few cases. 
+These things happen quickly, but they trigger unwanted actions. Some parts of the UI has NoInput flags to prevent them from stealing focus and for better touch control, of course, that introduced extra problems that need to be handled.
 
-the opposite exists always like in the terminal I want to copy text but keep the keyboard visible because I'm still working and typing.. so I ended up making different behavior for each case
+And then there's the opposite case: like in a terminal, where I want to copy text but also keep the keyboard visible because I’m still typing. So I had to write separate behavior per scenario.
 
-also the menus and sub menus, in vertical case, the sub menu may appear above the main one which is right under your first touch, and because there is release delay resolver you get the sub menu clicked as well lol.
+Even menus and submenus caused trouble. On vertical screens, a submenu might appear directly under your finger — which just touched the parent item. Because of release-delay handling, you might accidentally trigger the submenu as well.
 
-anyway this much headache if I want to explain every point, but it kind of stuff I like to solve and nearly got fine behavior.
+Honestly, I could go on forever with touch-related headaches — but these are the kinds of problems I actually enjoy solving. After a lot of work, I finally reached a touch experience that feels... well, pretty fine.
 
 ---
 
