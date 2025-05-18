@@ -143,6 +143,13 @@ Double-tap navigation was implemented and works, but due to varying frame rates 
 
 The solution? I made the left-side icon act as a button that opens a context menu — much more stable and touch-friendly, in tight area with a lot of files there is no empty space for the user to show the root context, so the root folder has sub menu button at the top so you can perform few tasks.
 
+<details>
+  <summary><strong>Showcase (Click Here)</strong></summary>
+  <br>
+<p><img src="https://github.com/user-attachments/assets/5d817404-73dc-42ef-96b0-39acc6268585"/></p>
+  
+</details>
+
 ---
 
 ## ✋ Touch Handling
@@ -252,7 +259,7 @@ First, you need to resize the window layout to fit within the available space ab
 After many calculations, I got this workaround to work about 90% reliably. But it was a challenge, because any interaction — even a small one — could dismiss the keyboard unexpectedly, which meant everything had to revert gracefully.
 
 <details>
-  <summary><strong>Example (Click Here)</strong></summary>
+  <summary><strong>Showcase (Click Here)</strong></summary>
   <br>
 <p><img src="https://github.com/user-attachments/assets/247e720f-5919-4aae-b697-66225e99d3a6"/></p>
   
@@ -263,7 +270,7 @@ On Android, this problem is often avoided by presenting the input in a dedicated
 I followed a similar approach in the hex editor: when editing an input, a separate dialog pops up specifically for that field. It's much cleaner for complex input cases, and I’m considering making it the default behavior — where a floating input dialog appears when you tap to edit text, ensuring a smoother and more consistent experience.
 
 <details>
-  <summary><strong>Example (Click Here)</strong></summary>
+  <summary><strong>Showcase (Click Here)</strong></summary>
   <br>
 <p><img src="https://github.com/user-attachments/assets/4bcb26d8-0112-494b-a70b-91b89a158bc1"/></p>
   
