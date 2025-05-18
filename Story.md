@@ -103,6 +103,8 @@ Most C/C++ codebases use those anyway. Some fall back to `HANDLE` (like `libzip`
 
 So I built a full emulation layer for `fopen`, `fread`, `fwrite`, and more, based on a fake `FILE*` wrapper that behaves just like the standard C API.
 
+![image](https://github.com/user-attachments/assets/e2610c2a-1af7-44d0-a67f-3fd67e5a6731)
+
 It was anything but easy—especially for the functions that involve formatted output. I ran into weird issues that forced me to manually parse format strings.
 
 This part of the project was long, difficult, and time-consuming. I had to dive deep and understand how each stream function really works—the exact kind of low-level detail I always avoided every time I saw those functions in a library.
