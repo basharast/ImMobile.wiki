@@ -82,7 +82,7 @@ Each section here is a chapter of what was happening *behind the scenes*.
 
 The first major hurdle I hit? **UWP file access**—especially on Windows builds older than 14393.
 
-Microsoft only allowed `HANDLE`-based access starting from build 14393. Anything older than that? You're pretty much on your own.
+Microsoft only allowed `HANDLE` from (StorageItem) starting from build 14393. Anything older than that? You're pretty much on your own.
 
 So I had to implement two separate code paths:
 
@@ -111,30 +111,35 @@ This part of the project was long, difficult, and time-consuming. I had to dive 
 
 ### File Browser
 
-UWP apps has pause behavior when something else got focus, so a picker would pause the app/threads/render until you pick an item
+UWP apps have a "Pause/OnSuspending" behavior — meaning the app (and its threads/render loop) gets paused whenever something else steals focus. This includes file pickers, which suspends the app until the user selects a file (on desktop this may differ).
 
-bugs always expected, the files picker may close while choosing file, good luck cause the app will crash if the developer didn't handle that.
+As you'd expect, this introduces some bugs. For example, the file picker might close unexpectedly during file selection, and if the app doesn’t handle it properly, it may crash. Good luck debugging that.
 
-beside what's better than the old way, pick files in place, also manage them.. why not?
+So instead of relying on external pickers, why not do it the better way? Pick files directly in place — and manage them too.
 
-so I started with [ImFileDialog](https://github.com/dfranx/ImFileDialog). But I had to heavily modify it.
+I started with [ImFileDialog](https://github.com/dfranx/ImFileDialog), but had to modify it to make it usable in a mobile UWP context:
 
-- On vertical mobile screens, the dialog looked unusable.
-- Touch keyboard popped up and covered half the UI.
-- Async file loading was essential to avoid freezing the UI.
+- On vertical mobile screens, the layout was nearly unusable.
 
-I added:
+- The on-screen keyboard would pop up and cover half the interface.
+
+- Async file loading was necessary to prevent UI freezes.
+
+Here's what I added:
+
 - File previews
-- Async loading
+
+- Asynchronous loading
+
 - Basic file operations (copy, delete, rename)
 
-Much more fixes/additions due to the environment that I cannot remember.
+There were many other fixes and tweaks for the environment that I cannot remember.
 
-There is the navigation part was one of the annoying things, on touch I don't like the touch and open directly
+One particularly tricky issue was navigation. On touchscreens, I don't like tap to open files directly, user may need to scroll, select before open.
 
-nor double tap (even it included and works now) because due to frame rate differ and the speed of taps it doesn't always goes as expected
+Double-tap navigation was implemented and works, but due to varying frame rates and tap speeds, it wasn’t always reliable.
 
-so I had to make the left side (icon) as button to click and open the context menu, much easier and stable.
+The solution? I made the left-side icon act as a button that opens a context menu — much more stable and touch-friendly, in tight area with a lot of files there is no empty space for the user to show the root context, so the root folder has sub menu button at the top so you can perform few tasks.
 
 ---
 
