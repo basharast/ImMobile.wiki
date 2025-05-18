@@ -187,16 +187,55 @@ Honestly, I could go on forever with touch-related headaches — but these are t
 
 ## 🪟 The Windowing System
 
-I wanted a desktop-style experience. That meant multiple windows, taskbars, minimize/maximize behavior.
+Since this environment is becoming a standalone platform, I wanted it to feel more like a **desktop experience** — multiple windows, taskbar, minimize/maximize behavior, and all the management that comes with it.
 
-The problems?
-- Handling focus across windows was tricky.
-- Mobile rotation would break layouts.
-- Rendering minimized windows wasted CPU.
+That’s when you start to really appreciate how complex operating systems are when it comes to **window and focus management**.
 
-I built a focus manager with rules for rendering, behavior, and even **FPS throttling**:
-- 30 FPS standard
-- 30 FPS with CPU sleep to reduce power draw
+Here were some key challenges I had to solve:
+
+* Handling focus across multiple windows
+* Maintaining layout integrity on mobile rotation
+* Preventing minimized windows from wasting CPU by continuing to render
+
+### Window Controls
+
+Each window includes a default menu system with basic controls — options like fullscreen, fit to top/bottom, and a **File** menu containing actions like **Close** (and potentially more). These controls are essential, and I decided to make them part of every window by default.
+
+### Behavior and Focus
+
+I had to manually check when a user intends to **close a window**, such as when they hit the back button. Only the window currently in focus should respond and close.
+
+By default, windows **should not render** if they’re not active (with some exceptions), to avoid wasting resources. So every window constantly checks whether it’s allowed to render before doing so.
+
+But here's a tricky part: when a **popup dialog** appears, it steals focus. That would incorrectly mark the underlying window as inactive, even though it's technically still the parent. To solve this, I track whether a popup belongs to the current window. If it does, the window stays active and continues rendering.
+
+### State Tracking
+
+Another issue I ran into was with certain windows (like configuration screens). When the window was reactivated from an inactive state, the scroll position would reset to the top. To fix this, each window maintains its own **state object**, storing details like:
+
+* Whether it's minimized
+* Current scroll position
+* Whether it's rotated
+* Custom flags and rendering behavior
+
+### Touch & Tabs Problem
+
+One more subtle bug was related to tab interactions on touch devices. I had a workaround to enable easier tab switching via touch. But it introduced a weird edge case: if the current window was touched, and **another window behind it** had a tab located at the **exact same screen position**, the tab in the inactive window could get triggered.
+
+I fixed this by adding stricter validation in the touch resolver — ensuring that only the **currently focused window** can respond to input.
+
+### Minimize / Maximize Behavior
+
+Implementing minimize and maximize wasn’t simple either. There were a lot of edge cases that needed special handling — window positioning, input management, and focus recalculation.
+
+To better control performance and behavior, I also added **custom ImGui flags**:
+
+* `RenderAlways` — forces a window to render even when inactive.
+* `Render30FPS` — useful for heavy-content windows that don’t need 60fps updates.
+* `TouchPad` — allows elements like touchpads to render over a window without blocking other inputs.
+
+Overall, it’s been a deep dive into UI architecture. There’s no one-size-fits-all solution — everything had to be carefully calculated and emulated to achieve the desktop-style behavior I wanted, especially on mobile and touch-based platforms.
+
 
 ---
 
