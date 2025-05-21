@@ -15,14 +15,19 @@
 
 ## 💾 Storage Engine
 
-- [UWP2Win32](https://github.com/basharast/UWP2Win32)
+- [UWP2Win32](https://github.com/basharast/UWP2Win32) (Base)
 
 ---
 
-## 🧡 Dear ImGui Acknowledgements
+## 🧡 Acknowledgements
 
 - [Omar Cornut (ImGui)](https://github.com/ocornut/imgui)  
 - [Ahmad Walid (ImGui UWP)](https://github.com/ahmed605/imgui-uwp)
+
+---
+
+## 🙏 Special Thanks
+- [Gustave Monce](https://github.com/gus33000)
 
 ---
 
@@ -41,19 +46,20 @@
 
 ## 🗃️ Libraries
 
-- [libzip.org](https://libzip.org/)  
+- [libarchive.org](https://www.libarchive.org)  
+- [libzip.org](https://libzip.org/) 
 - [zlib.net](https://zlib.net/)  
 - [pugixml.org](https://pugixml.org/)  
 - [Sean Barrett (stb_image)](https://github.com/nothings/stb)  
 - [Ben Strasser (csv-parser)](https://github.com/ben-strasser/fast-cpp-csv-parser)  
 - [Brodie Thiesfield (SimpleIni)](https://github.com/brofield/simpleini)  
 - [Niels Lohmann (JSON)](https://github.com/nlohmann/json)
+- [Kazuho Oku (picojson)](https://github.com/kazuho/picojson)
 - [litehtml (Lightweight HTML)](https://github.com/litehtml/litehtml)  
 - [bellard (quickjs)](https://bellard.org/quickjs)  
 - [quickjs-ng (quickjs)](https://github.com/quickjs-ng/quickjs)  
 - [Arthur Benilov (juce_litehtml)](https://github.com/Archie3d/juce_litehtml)  
 - [Google (gumbo-parser)](https://github.com/google/gumbo-parser)  
-- [Gustave Monce (Dynamic DLL)](https://github.com/gus33000)
 
 ---
 
