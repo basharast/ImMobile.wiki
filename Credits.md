@@ -50,6 +50,8 @@
 - [libzip.org](https://libzip.org/) 
 - [zlib.net](https://zlib.net/)  
 - [pugixml.org](https://pugixml.org/)  
+- [XZ Utils (liblzma)](https://tukaani.org/xz/)
+- [Julian Seward (bzip2)](https://sourceware.org/bzip2/)
 - [Sean Barrett (stb_image)](https://github.com/nothings/stb)  
 - [Ben Strasser (csv-parser)](https://github.com/ben-strasser/fast-cpp-csv-parser)  
 - [Brodie Thiesfield (SimpleIni)](https://github.com/brofield/simpleini)  
@@ -64,11 +66,12 @@
 ---
 
 ## 🖼️ Wallpapers & Themes
-
 - [Iyan Sofyan (Wallpaper 1)](https://www.pinterest.com/iyansofyan/)  
 - [Ritvik Sharma (Wallpaper 2)](https://www.pinterest.com/ritvik0321/)  
 - [Pixelstalk.net](https://pixelstalk.net)  
 - [Wallpapercave.com](https://wallpapercave.com)
+
+Wallpapers reproduced with [InvokeAI](https://github.com/invoke-ai)
 
 ---
 
