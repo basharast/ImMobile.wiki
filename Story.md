@@ -319,18 +319,51 @@ below example on settings pages, dynamically building/drawing:
 
 ## 📝 Text Editor & Fields
 
-I integrated [ImGuiColorTextEdit](https://github.com/BalazsJako/ImGuiColorTextEdit), but again — mobile broke it.
+One of the first questions I asked myself back when I used Windows Phone was:
+**"Why is there no built-in text editor or viewer?"**
 
-- Touch input caused weird selection bugs.
-- Input pane would cover the editor.
-- Needed to scroll the view when cursor was hidden.
+Because of that, I decided to include a default text viewer in my environment — so no one else would have to ask the same question.
 
-I even supported **multiple editor instances** with their own buffers.
+When I started developing apps (around late 2019), I noticed how poorly some early versions of XAML/WinUI handled text.
 
-Zoom? Done.
-Syntax colors? Extended.
+Specifically, large text files loaded into input text components could cause serious memory leaks and performance issues — to the point where memory usage spiked and everything slowed down dramatically.
 
-A huge thanks to BalazsJako — this widget saved me.
+Now, don’t get me wrong — C#/XAML has its strengths and works great in many scenarios. This isn’t a criticism of the platform itself.
+But coming from a C#/XAML background, it felt nearly impossible to read and interact with large text files efficiently.
+
+That’s when I came across **ImGuiColorTextEdit**. I had already been planning a more advanced text utility (as part of the NTU idea), and this seemed like a potential solution. Still, I had *zero* expectations for how fast C++/DirectX could be in practice.
+
+But once I got it running, I was shocked — the performance was beyond anything I anticipated.
+
+**A smooth, colored, long-text editor running at 60 FPS on an ARM SoC — it felt like magic.**
+
+It completely changed how I viewed programming languages and any future UI framework I may use.
+
+Of course, major credit goes to **BalazsJako**, the developer of ImGuiColorTextEdit. If the implementation hadn’t been done so well, none of this would’ve been possible — the environment doesn’t make things "magically fast" on its own.
+
+After integrating [ImGuiColorTextEdit](https://github.com/BalazsJako/ImGuiColorTextEdit), though, I encountered a new set of challenges — especially around mobile use cases:
+
+* Touch input caused odd selection behavior.
+* The on-screen keyboard (input pane) would cover the editor.
+* Cursor visibility often required manual scrolling.
+
+You can't always predict how users will interact with a text editor — whether for viewing or editing.
+
+For instance, if the user was just scrolling through a file and the input pane suddenly appeared, they’d be forced to tap *outside* of the text box — even though the text box itself might take up 90% of the screen.
+
+These edge cases needed careful handling to avoid frustrating user experiences.
+
+Another challenge was screen scaling. On devices with varying DPI settings, text size wasn’t always optimal. So I had to implement:
+
+* Zoom in/out controls in the menus,
+* Additional syntax highlighting themes,
+* File save/open operations (UWP-compatible),
+* A quick Markdown viewer with live updates,
+* Bug fixes related to ARM memory heap behavior.
+
+Despite all of this, it's one of the components I rarely had to revisit — it just worked.
+**Huge thanks to BalazsJako — this widget was a real game-changer.**
+
 
 ---
 
