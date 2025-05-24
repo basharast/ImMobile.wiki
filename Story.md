@@ -285,7 +285,35 @@ Overall, it’s been a deep dive into UI architecture. There’s no one-size-fit
 
 ## ⚙️ Configs
 
-Yes, configs matter. I built a custom `.ini` system that automatically saves and restores settings. This made testing and UX so much easier later.
+This was the first component I started working on after resolving the main app’s rendering, rotation, and resizing behavior.
+
+In my earlier WUT app, managing settings was frustrating. Even though I had a (partial) settings engine, all settings were manually defined.
+Every time I needed to add a new setting, I had to duplicate logic across both XAML and C#.
+
+Looking back, it's clear how much easier this could have been — especially now, using ImGui for UI rendering. It allows for more streamlined and dynamic setting panels.
+
+However, building a universal configuration engine isn’t easy. It needs to handle a wide variety of data types and support persistent storage.
+
+Initially, I used the app’s built-in preferences storage, since at the time I didn’t know how to properly save configs to an INI file — I was still learning the depths of C++.
+
+The basic features like saving and retrieving int, bool, and similar types were working well.
+
+The goal of the configs engine was to allow building a settings page with minimal code. I also added helper utilities to make the process even smoother.
+
+![image](https://github.com/user-attachments/assets/64657548-c957-4ded-823f-e72bf5a497fc)
+
+It was a time-consuming task — and my first serious attempt at developing a full C++ application. I learned a lot, especially about pointer-related issues, as the engine relied heavily on them for real-time synchronization of values.
+
+Later, I got SimpleIni library added and it made the ini save/restore possible.
+
+below example on settings pages, dynamically building/drawing:
+
+<details>
+ <summary><strong style="color: #238636">Showcase (Click Here)</strong></summary>
+  <br>
+<p><img src="https://github.com/user-attachments/assets/655998e6-5a70-4eda-a979-eba41e2db9d1"/></p>
+  
+</details>
 
 ---
 
