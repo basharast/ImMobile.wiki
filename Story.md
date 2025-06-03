@@ -26,9 +26,7 @@ I spent years fixing and completing UWP apps for ARM32 that were abandoned by ot
 
 Some of those efforts felt like a waste of time, especially with GPL-licensed projects where some owners were skeptical, thinking I was doing it for profit.
 
-Others, like Kodi, PPSSPP, and RetroArch, had supportive friendly owners which pushed me to contribute to the original projects.
-
-Look—I get it. No one owns a GPL project. But amid all these struggles and working a full-time job, I just couldn’t keep up.
+Others, like PPSSPP, and RetroArch, had friendly owners which was worth the efforts to have ARM32 port, but yet you may spend months and users may never know your name, this one of the reasons I dropped a lot of plans to push legacy support over the official repositories.
 
 Some project owners didn’t seem to grasp the reality of investing precious time into legacy support. It’s a huge risk—your ideas and your work are out there in public, and we have 0% protection for even a single line of it.
 
