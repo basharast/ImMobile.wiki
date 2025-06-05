@@ -365,14 +365,41 @@ Despite all of this, it's one of the components I rarely had to revisit — it j
 
 ---
 
-## 🧩 Tabs, Scaling, and Layout
+## 🧩 Tabs, Scaling, and Action
 
-Tabs needed tap (hover, click) support — hover doesn’t exist on mobile.
-I made a system to switch tabs on tap (technically "hovered").
+### **Tabs**
 
-DPI scaling? The usual nightmare. Every device had its own multiplier.
+When I began integrating a few samples early in development, one of the first issues I encountered was that certain ImGui elements didn’t respond to tap or touch input.
 
-So I gave users custom scale controls.
+After a bit of research, I found a reference from Omar (ImGui's author) explaining that tab interactions typically require a few frames of hover before a click is registered.
+
+However, in a touch interface, there's no concept of hover. So in this context, a tab that's hovered via touch should effectively be treated as clicked.
+
+To address this, I implemented a solution that has gradually evolved over time. It manually switches tabs as soon as they're hovered via touch.
+
+It was a tricky workaround, especially since in many environments, the native ImGui input flow isn’t used directly—instead, input is processed and then pointer actions are simulated. This made it necessary to carefully manage the state to ensure consistent behavior.
+
+
+### **DPI**
+
+Handling DPI scaling was one of the most important things I tackled early on—and I’m very glad I did.
+
+Without it, things would have quickly become chaotic across different devices, each potentially using its own DPI configuration.
+
+It became even more complex once I added the ability for users to manually adjust the DPI scale, as well as to customize font scaling. These introduced additional layers of variability.
+
+Fortunately, because the DPI and scaling logic were addressed early, it laid a strong foundation for creating a consistent and unified UI across all device types later in development.
+
+
+### **On Top**
+
+ImGui doesn’t officially support keeping certain windows always on top, which makes sense given the framework’s design philosophy.
+
+However, in our case, it was critical to ensure certain elements—like toolbars or input overlays—remain above others. For example, when a user taps into a text box and needs access to copy/paste tools, those should always appear above all other windows.
+
+Thankfully, ImGui provides an internal function to bring a window to the front without affecting input focus. But initially, I observed a flicker—when tapping, the window would briefly be pushed back, then brought forward again. This behavior was once described in an ImGui issue as “windows fighting for z-index,” and it's difficult to resolve cleanly.
+
+Eventually, I implemented a custom solution (involving some modifications to ImGui itself) to force specific windows to stay strictly on top. It now works as intended, with **zero flicker**.
 
 ---
 
