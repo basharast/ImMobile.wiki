@@ -401,6 +401,8 @@ Thankfully, ImGui provides an internal function to bring a window to the front w
 
 Eventually, I implemented a custom solution (involving some modifications to ImGui itself) to force specific windows to stay strictly on top. It now works as intended, with **zero flicker**.
 
+![image](https://github.com/user-attachments/assets/88dba8af-fbf8-4f2a-9c4e-225e596f62e0)
+
 ---
 
 ## 🧵 Background Tasks
