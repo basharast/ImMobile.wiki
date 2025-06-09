@@ -851,3 +851,9 @@ Imm::Config::GetImVec2(key, def);
 Imm::Config::SaveImVec4(key, value);
 Imm::Config::GetImVec4(key, def);
 ```
+
+> More may avaialble in the official template, 
+
+> follow the same construct way I used to inspect them, 
+
+> also more details added to the functions inside the template.
