@@ -44,11 +44,6 @@ https://github.com/user-attachments/assets/fec4877e-fdb3-4693-81d6-5457fa0d3407
   <summary><strong>Manage Packages (Click Here)</strong></summary>
 
 <p>Extract + Install package example with details view to check package compatibility with your devices</p>
-<strong>Notes:</strong>
-<ul>
-  <li>This method supports extracting <code>.appx</code> and registering</li>
-  <li>Those videos show install &amp; register steps</li>
-</ul>
 
   <br>
 Install Example
