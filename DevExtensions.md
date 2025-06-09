@@ -457,6 +457,12 @@ Imm::Storage::Stream::FileGetBuffer(path, &outSize);
 
 Includes `fopen`, `fread`, `fwrite`, `fseek`, `fclose`, `feof`, `ftell`, and more—all wrapped internally.
 
+> It's very important to replace your file stream functions with ImMobile API
+
+> ImMobile provide the exact call of the original ones, but they are internally resolved for UWP access
+
+> As mentioned you can access them through the bridge file `ImmApiProviderBridge.h` or `ImmApiProviderBridgeC.h`
+
 ---
 
 ## 🗄️ Archives
