@@ -99,9 +99,11 @@ JSRuntime supports special **string constants** that are auto-replaced with path
 | `$vids`        | Videos folder (ImMobile scoped)          |
 | `$data`        | Root working data folder                 |
 | `$backups`     | Backups folder                           |
-| `$downloads`   | Downloads folder                         |
+| `$downloads`   | Downloads folder (ImMobile scoped)       |
 | `$textures`    | Cached textures                          |
 | `$tmpfiles`    | Temporary files                          |
+| `$osbuild`     | System build                             |
+| `$immver`      | ImMobile version                         |
 
 ### Script-Specific Constants
 
@@ -116,29 +118,6 @@ JSRuntime supports special **string constants** that are auto-replaced with path
 ## 📟 Console Output
 
 You can use `console.log(...)` or similar functions, and output will appear in the **script-specific console** in ImMobile.
-
-note that constants my not appear in the real full value in console but that's fine I forgot to replace the value for output print.
-
----
-
-## 🔹 Path Issues
-Some functions like change background has no constants replacement, 
-
-as solution for path constants you my do it like:
-
-```js
-var downloadsFolder = "$downloads";
-var wallpapers = "Wallpapers";
-
-// Create if not exists
-var folderPath = imm.createFolder(downloadsFolder, wallpapers);
-
-// Now you have full resolved path: folderPath 
-```
-
-same goes for path parts, most functions do replace `/` by `\` for windows
-
-but some like background change don't, so ensure to use `\\` by default to avoid issues
 
 ---
 
@@ -161,7 +140,7 @@ Below is a categorized list of available API functions accessible through `imm`.
   Show an info dialog.
 
 - `imm.confirmDialog(title, message, callback)`  
-  Confirmation dialog with callback returning `true`/`false`.
+  Confirmation dialog with `callback(confirmed)` returning `true`/`false`.
 
 - `imm.inputDialog(title, text, onClose)`  
   Prompt input dialog.
@@ -173,36 +152,57 @@ Below is a categorized list of available API functions accessible through `imm`.
 - `imm.openURI(url)`  
   Open a URL in the default browser.
 
-- `imm.quickDownload(url, dest)`  
-  Download a file quickly to `dest`, note that this function generate unique files, doesn't replace, also it's not silence.
-  
-  `dest` expected as file name/sub path not a full path, file will be at downloads folder by default, use `downloadResponse` for full path
+- `imm.quickDownload(url, dest, isfull_dest, notify)`
 
-- `imm.getOnlineFileName(url, defaultName)`  
+  ### Remarks (quickDownload)
+
+  Download a file quickly to `dest`, 
+
+  note that this function generate unique files, doesn't replace
+  
+  by default `dest` expected as file name/sub path not a full path, file will be at downloads folder by default
+
+  if you want to provide full path then set `isfull_dest` to `true`
+
+  `notify` will turn on/off notificiations, helpful for silence download
+
+
+- `imm.getOnlineFileName(url, default)`  
   Get filename from a remote resource, it may return the string before '?' if fail, ensure to use your own way to cover fail case.
 
-- `imm.getResponse(url)`  
+- `imm.getResponse(url, notify_error)`  
   Fetch a remote response as string, return the response or undefined if fail.
 
-- `imm.downloadResponse(url, dest)`  
-  Download response to a file, unlike `quickDownload`, this silence download and doesn't generate unique files.
+  `notify_error` can be `true` or `false`
 
-  `dest` expected as full path, however seems it has bug with non-string content and designed to deal with LocalState or Temp
+- `imm.downloadResponse(url, dest, notify)`  
+
+  ### Remarks (downloadResponse)
+
+  Download response to a file, unlike `quickDownload`, this doesn't generate unique files.
+
+  `dest` expected as full path, `notify` can be `true` or `false`.
 
 - `imm.gitHubContent(user, repo, sub, callback)`  
-  Load GitHub content (optionally from a subdirectory).
+  Get GitHub content as json-string, `sub` can be empty.
+
+  `callback(output)` required, output handle the results
 
 - `imm.gitHubLatestRelease(user, repo, callback)`  
-  Get info about the latest release.
+  Get latest release as json-string, `callback(output)` required same above.
 
 - `imm.showGitHubReadMeUI(url, token)`  
   Show UI to browse a GitHub README.
 
 - `imm.showGitHubReleasesUI(url, token)`  
-  UI for browsing and downloading GitHub releases.
+  Easy to use UI for browsing and downloading GitHub releases.
+
+  `token` can be empty if repo is public
 
 - `imm.showGitHubFilesUI(url, token)`  
-  UI for browsing and downloading repository content.
+  Easy to use UI for browsing and downloading repository content.
+
+  `token` can be empty if repo is public
 
 - `imm.isOnline()`  
   Returns `true` or `false` based on network availability.
@@ -213,9 +213,43 @@ Below is a categorized list of available API functions accessible through `imm`.
 
 > Note that you can check std [QuickJS-NG Docs](https://quickjs-ng.github.io/quickjs/stdlib) for more functions
 
-- `imm.createFolder(parent, name)`  
+- `imm.createFolder(parent, name, replace, skip_ifexists)`  
+
+  ### Remarks (createFolder)
   Create a folder under a given path, return the full path for folder or undefined if fail.
 
+  `skip_ifexists` helpful to avoid collision cases
+
+  example (ensure folder exists) `imm.createFolder("$temp", "collections", false, true)`
+
+
+- `storageCopy(src, dest)`
+  Copy folder/file from src to dest
+
+  for file.. add file name to dest
+
+- `storageMove(src, dest)`
+  Move folder/file from src to dest
+
+  for file.. add file name to dest
+
+- `storageRename(src, new)`
+  Rename folder/file, both full path
+
+- `storageDelete(src)`
+  Delete folder/file
+
+- `storageExists(src)`
+  Check if folder/file exists
+
+- `storageSize(src)`
+  Get folder/file size in bytes
+
+  folder size may subject to ImMobile settings if folder size off
+
+- `storageIsDir(src)`
+  Check if given path is dir
+  
 - `imm.filePutContents(path, content)`  
   Write text to a file.
 
@@ -231,15 +265,15 @@ Below is a categorized list of available API functions accessible through `imm`.
 - `imm.unZip(file, dest, callback)`  
   Unzip archive with callback -> `callback(state, output)`.
 
-- `imm.zipFolder(folder, dest, callback)`  
+- `imm.zipFolder(folder, dest, callback, store)`  
   Zip folder with callback -> `callback(state, output)`.
+
+  set `store` to `true` to ignore compression, better and faster for low-end devices
 
 
 ### Example
 
 As example on how to use std library to make your own functions,
-
-as you see we don't have way to check is file exists, so we can make new helper
 
 ```js
 function isFileExists(filePath) {
@@ -295,26 +329,24 @@ function copyFile(sourcePath, destinationPath) {
 }
 ```
 
-keep in mind for std functions to work user must have one of:
-
-- Build 14393+ 
-- Path is LocalState
-- Root Access
-
 > std functions are internally resolved with UWP wrappers so you can use them to any folder granted by the user
 
 ---
 
 ### 📦 Package Management
 
-- `imm.installPackage(path)`  
+- `imm.installPackage(path, direct)`  
   Install `.appx`, `.msix`, or similar package.
+  
+  `direct` helpful to avoid confirmation dialog
 
-- `imm.registerPackage(path)`  
+- `imm.registerPackage(path, direct)`  
   Register a package via its manifest.
 
+ `direct` helpful to avoid confirmation dialog
+
 - `imm.removePackage(id)`  
-  Remove installed package by ID or name.
+  Remove installed package by id or fullname.
 
 ---
 
@@ -337,13 +369,13 @@ keep in mind for std functions to work user must have one of:
 ### 📂 Pickers
 
 - `imm.chooseFile(callback)`  
-  File picker; returns selected path.
+  File picker, `callback(path)`.
 
 - `imm.saveFile(callback)`  
-  Save-as file dialog.
+  Save-as file dialog, `callback(path)`.
 
 - `imm.chooseFolder(callback)`  
-  Folder picker; returns selected path.
+  Folder picker, `callback(path)`.
 
 ---
 
@@ -363,6 +395,19 @@ keep in mind for std functions to work user must have one of:
 
   I forgot to apply constants replacement on `path` at this function so ensure to use proper full path
   
+---
+
+## 🛠️ Special
+
+- `runCMD(command, output, detached)`
+  Run cmd command with user level, require root access
+
+  output: (true/false), if enabled return result 
+
+  or false if failed (logs usually can help), 
+
+  otherwise return true or false
+
 ---
 
 ## 📚 See Also
