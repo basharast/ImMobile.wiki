@@ -22,6 +22,8 @@ Defines metadata for the extension:
 - `version`: Version string (e.g., `"0.2"`)
 - `build`: Minimum OS build required (format: `major.minor.build.revision`)
 
+> There is special variable called `unloadme`, when you set this to `true` the extension will be auto unloaded
+
 ### 🔄 Update Support
 
 To support updating your extension from a remote server:
@@ -33,6 +35,14 @@ Imm::App::Extension::Update(url, suggestedName);
 - Downloads and schedules the update for next startup
 - If the response doesn’t provide a filename, the `suggestedName` will be used
 - Do **not** include `.dll` in the `suggestedName`
+
+> ImMobile provide direct way to grab and download files/extensions
+
+> just use `imma:https://.../extName.dll` then a popup will appear to the user
+
+> URI call `imma:` can be used in the browser directly
+
+> ImMobile will auto start as well if it was closed
 
 ---
 
@@ -137,6 +147,34 @@ if (Imm::ImGuiEx::Window::Begin(flags)) {
 Imm::ImGuiEx::Window::End();
 ```
 
+you can also register your free draw override
+
+this preffered to be made at `Register` no inside render loop
+
+helpful to start draw someting once the extension loaded
+
+```cpp
+apiFunctions.ImDrawOverrideImm(createdExtension, static_cast<int>(ImMobileOverrides::IMM_OVERRIDE_FREEDRAW), [&]() {
+  // Standalone Preview
+  if (standalonePreview) {
+    auto pflags = ImGuiWindowFlags_AlwaysAutoResize |
+      ImGuiWindowFlags_NoNav |
+      ImGuiWindowFlags_NoBackground |
+      ImGuiWindowFlags_NoCollapse |
+      ImGuiWindowFlags_NoTitleBar;
+    if (ImGui::Begin("Lottie Preview###lottie_preview", & standalonePreview, pflags)) {
+      if (standaloneBringToFront) {
+        ImGui::BringWindowToDisplayFront(ImGui::GetCurrentWindow());
+      }
+
+      float size = iconSize * Imm::Screen::Scale();
+      LottiePreview(size);
+      ImGui::End();
+    }
+  }
+});
+```
+
 ---
 
 ## 🎮 Input & System Events
@@ -230,9 +268,7 @@ This template demonstrates how to use the available APIs with real use cases.
 
 ## API Providers
 
-As non-cpp expert, I may built this in odd way for cpp developers
-
-so you cannot include `ImmApiProvider.h` in you `.cpp` files directly
+You cannot include `ImmApiProvider.h` in you `.cpp` files directly
 
 as solution I have provided some helpful APIs, storage and log ones specifically at `ImmApiProviderBridge.h`
 
@@ -248,14 +284,63 @@ Below you'll find categorized descriptions of function signatures and their expe
 
 ---
 
+# New In 1.1
+
+```cpp
+/* CMD */
+bool RunCMD(std::string command, bool detached);
+std::string RunCMD(std::string command, bool& state, bool detached);
+
+/* INPUT */
+bool IsInputPanVisible();
+
+/* HASHING */
+std::string Base64Encode(const std::string& in);
+std::string Base64Decode(const std::string& in);
+std::vector<uint8_t> ComputeSHA256BCrypt(const std::wstring& input);
+
+/* UI */
+float GetGlobalProgress();
+void ToggleConfigSettingsWindow(const char* windowName, const char* configSection);
+bool* GetWindowsVisibiltyPointer(int type); // Related to ImMobileOverrides, nullptr if not supported
+
+/* EXTRA OPTIONS */
+void ShowExtraOptions(std::string section);
+void AppendExtraOptionsItem(std::string section, std::string item, std::function<void()> onClick);
+void AppendExtraOptionsSpr(std::string section);
+
+/* FILES */
+void OpenFileWithSupportedApps(std::string file);
+void OpenFilesBrowser(); // General use (default files browser behavior)
+
+/* WIN32 / STD */
+int fstatUWP(const char* name, struct stat* out); // Resolved internally for UWP access
+int removeUWP(const void* name);
+int renameUWP(char const* oldFileName, char const* newFileName);
+
+/* IMGUI */
+void SaveImGuiConfigs(); // Force direct save, ImMobile only save each 30 second
+
+/* TOUCH */
+void KeepInputPaneOpened(); // Use it on demand to keep touch keyboard opened (don't call it constantly)
+
+/* ARCHIVE */
+// Helpful when you have object not path (has task by default)
+void zipStorageFolder(winrt::Windows::Storage::StorageFolder folder, std::string outputZipPath, std::function<void(bool, std::string)> callback);
+```
+
+> Access those directly not through `Imm::` provider.
+
+---
+
 ## 📋 Logger
 
 ```cpp
-Imm::Logger::Normal(std::string text)
-Imm::Logger::Warn(std::string text)
-Imm::Logger::Error(std::string text)
-Imm::Logger::Notice(std::string text)
-Imm::Logger::Success(std::string text)
+Imm::Logger::Normal(std::string text);
+Imm::Logger::Warn(std::string text);
+Imm::Logger::Error(std::string text);
+Imm::Logger::Notice(std::string text);
+Imm::Logger::Success(std::string text);
 ```
 
 Logs messages to the ImMobile extension logger.
@@ -267,9 +352,34 @@ Logs messages to the ImMobile extension logger.
 ### 📂 Pickers
 
 ```cpp
-Imm::Storage::Pickers::ChooseFile(callback, filters = ".*", multiple = false)
-Imm::Storage::Pickers::SaveFile(callback, suggestedName = "")
-Imm::Storage::Pickers::ChooseFolder(callback, multiple = false)
+// Choose file
+Imm::Storage::Pickers::ChooseFile(callback, filters = ".*", multiple = false);
+
+// Example
+std::string filters = "Image{.jpg,.png,.jpeg},Text{.txt,.ini,.xml},.*";
+Imm::Storage::Pickers::ChooseFile([&](const std::vector<PathUWP> files) {
+  std::string path = files[0].ToString();
+  Imm::Logger::Normal("Selected file:\n" + path);
+}, filters);
+
+// Save file
+Imm::Storage::Pickers::SaveFile(callback, suggestedName = "");
+
+// Example
+std::string suggestedName = "test.txt";
+Imm::Storage::Pickers::SaveFile([&](std::string path) {
+  Imm::Logger::Normal("File to save:\n" + path);
+}, suggestedName);
+
+// Choose folder
+Imm::Storage::Pickers::ChooseFolder(callback, multiple = false);
+
+// Example
+Imm::Storage::Pickers::ChooseFolder([&](const std::vector<PathUWP> folders) {
+  std::string path = folders[0].ToString();
+  Imm::Logger::Normal("Selected folder:\n" + path);
+});
+
 ```
 
 File and folder selection dialogs.
@@ -277,25 +387,25 @@ File and folder selection dialogs.
 ### 📁 Locations
 
 ```cpp
-Imm::Storage::Locations::InstallationFolder()
-Imm::Storage::Locations::InternalIcons(icon)
-Imm::Storage::Locations::LocalFolder()
-Imm::Storage::Locations::TempFolder()
-Imm::Storage::Locations::DataFolder()
-Imm::Storage::Locations::MusicFolder()
-Imm::Storage::Locations::VideosFolder()
-Imm::Storage::Locations::PicturesFolder()
-Imm::Storage::Locations::BackupFolder()
-Imm::Storage::Locations::ExtensionsFolder()
-Imm::Storage::Locations::RuntimesFolder()
-Imm::Storage::Locations::DownloadsFolder()
-Imm::Storage::Locations::TexturesFolder()
-Imm::Storage::Locations::UpdatesFolder()
-Imm::Storage::Locations::StartupFolder()
-Imm::Storage::Locations::FontsFolder()
-Imm::Storage::Locations::TempFilesFolder()
-Imm::Storage::Locations::EnvironmentVariables(path)
-Imm::Storage::Locations::GetTempFile(name)
+Imm::Storage::Locations::InstallationFolder();
+Imm::Storage::Locations::InternalIcons(icon);
+Imm::Storage::Locations::LocalFolder();
+Imm::Storage::Locations::TempFolder();
+Imm::Storage::Locations::DataFolder();
+Imm::Storage::Locations::MusicFolder();
+Imm::Storage::Locations::VideosFolder();
+Imm::Storage::Locations::PicturesFolder();
+Imm::Storage::Locations::BackupFolder();
+Imm::Storage::Locations::ExtensionsFolder();
+Imm::Storage::Locations::RuntimesFolder();
+Imm::Storage::Locations::DownloadsFolder();
+Imm::Storage::Locations::TexturesFolder();
+Imm::Storage::Locations::UpdatesFolder();
+Imm::Storage::Locations::StartupFolder();
+Imm::Storage::Locations::FontsFolder();
+Imm::Storage::Locations::TempFilesFolder();
+Imm::Storage::Locations::EnvironmentVariables(path);
+Imm::Storage::Locations::GetTempFile(name);
 ```
 
 Access to system and app-specific folders.
@@ -303,22 +413,24 @@ Access to system and app-specific folders.
 ### 🛠️ Manage
 
 ```cpp
-Imm::Storage::Manage::CreateFile(path, accessMode, shareMode, openMode)
-Imm::Storage::Manage::CreateFolder(path, replaceExisting = true, skipIfExists = false)
-Imm::Storage::Manage::GetFolderContents(path, deepScan = false)
-Imm::Storage::Manage::IsExists(path)
-Imm::Storage::Manage::IsDirectory(path)
-Imm::Storage::Manage::GetSize(path)
-Imm::Storage::Manage::Delete(path)
-Imm::Storage::Manage::Rename(path, name)
-Imm::Storage::Manage::Copy(path, dest)
-Imm::Storage::Manage::Move(path, dest)
-Imm::Storage::Manage::CheckPathAccess(path)
-Imm::Storage::Manage::CheckDriveAccess(driveName, checkFutureAccess)
-Imm::Storage::Manage::GetDriveFreeSpace(path, &space)
+Imm::Storage::Manage::CreateFile(path, accessMode, shareMode, openMode);
+Imm::Storage::Manage::CreateFolder(path, replaceExisting = true, skipIfExists = false);
+Imm::Storage::Manage::GetFolderContents(path, deepScan = false);
+Imm::Storage::Manage::IsExists(path);
+Imm::Storage::Manage::IsDirectory(path);
+Imm::Storage::Manage::GetSize(path);
+Imm::Storage::Manage::Delete(path);
+Imm::Storage::Manage::Rename(path, name);
+Imm::Storage::Manage::Copy(path, dest, *cancelled = nullptr, *progress = nullptr);
+Imm::Storage::Manage::Move(path, dest, *cancelled = nullptr, *progress = nullptr);
+Imm::Storage::Manage::CheckPathAccess(path);
+Imm::Storage::Manage::CheckDriveAccess(driveName, checkFutureAccess);
+Imm::Storage::Manage::GetDriveFreeSpace(path, &space);
 ```
 
 Manage files and directories.
+
+for `Copy` and `Move` (cancelled, progress) can be obtained when you use it inside task
 
 ---
 
@@ -327,10 +439,10 @@ Manage files and directories.
 **Custom file stream API wrappers:**
 
 ```cpp
-Imm::Storage::Stream::FileGetStream(path, mode)
-Imm::Storage::Stream::FileGetContents(&state, path, mode = "r+", reportIfNotExists = true)
-Imm::Storage::Stream::FilePutContents(path, content, backup = false, createnew = false)
-Imm::Storage::Stream::FileGetBuffer(path, &outSize)
+Imm::Storage::Stream::FileGetStream(path, mode);
+Imm::Storage::Stream::FileGetContents(&state, path, mode = "r+", reportIfNotExists = true);
+Imm::Storage::Stream::FilePutContents(path, content, backup = false, createnew = false);
+Imm::Storage::Stream::FileGetBuffer(path, &outSize);
 ```
 
 **C-style file operations:**
@@ -342,8 +454,8 @@ Includes `fopen`, `fread`, `fwrite`, `fseek`, `fclose`, `feof`, `ftell`, and mor
 ## 🗄️ Archives
 
 ```cpp
-Imm::Archives::Extract(archive, dest, callback)   // Extracts archive to destination
-Imm::Archives::Compress(folder, archive, callback) // Compresses folder into archive
+Imm::Archives::Extract(archive, dest, callback);   // Extracts archive to destination
+Imm::Archives::Compress(folder, archive, callback); // Compresses folder into archive
 ```
 
 ---
@@ -351,70 +463,70 @@ Imm::Archives::Compress(folder, archive, callback) // Compresses folder into arc
 ## 🧩 App
 ### 📍 Localization
 ```cpp
-Imm::App::Localization::GetLocalString(data)
+Imm::App::Localization::GetLocalString(data);
 ```
 
 ### 🖼️ UI
 ```cpp
-Imm::App::UI::SetFullModeState(state)
-Imm::App::UI::SetGameModeState(state)
-Imm::App::UI::ProgressShow(percentage)
-Imm::App::UI::ProgressHide()
-Imm::App::UI::InvokeGoBack()
-Imm::App::UI::CustomBackground(path, scale)
+Imm::App::UI::SetFullModeState(state);
+Imm::App::UI::SetGameModeState(state);
+Imm::App::UI::ProgressShow(percentage);
+Imm::App::UI::ProgressHide();
+Imm::App::UI::InvokeGoBack();
+Imm::App::UI::CustomBackground(path, scale);
 ```
 
 ### 📁 Types
 ```cpp
-Imm::App::Types::RegisterFileType(extensions, title, onOpen)
-Imm::App::Types::GetTypesList(type)
+Imm::App::Types::RegisterFileType(extensions, title, onOpen);
+Imm::App::Types::GetTypesList(type);
 ```
 
 ### 🏷️ Version
 ```cpp
-Imm::App::Version::BuildString()
-Imm::App::Version::BuildInfo(major, minor, build, revision)
+Imm::App::Version::BuildString();
+Imm::App::Version::BuildInfo(major, minor, build, revision);
 ```
 
 ### 🧪 Extension
 ```cpp
-Imm::App::Extension::InvokeCheckUpdates()
-Imm::App::Extension::Update(url, suggestedName)
-Imm::App::Extension::RegisterAddonItem(label, icon, onClick)
+Imm::App::Extension::InvokeCheckUpdates();
+Imm::App::Extension::Update(url, suggestedName);
+Imm::App::Extension::RegisterAddonItem(label, icon, onClick);
 ```
 
 ### 🎨 Overrides
 ```cpp
-Imm::App::Overrides::TopBarDrawOverride(draw)
-Imm::App::Overrides::BottomBarDrawOverride(draw)
-Imm::App::Overrides::BackgroundDrawOverride(draw)
-Imm::App::Overrides::HomeGridDrawOverride(draw)
-Imm::App::Overrides::TouchPadDrawOverride(draw)
+Imm::App::Overrides::TopBarDrawOverride(draw);
+Imm::App::Overrides::BottomBarDrawOverride(draw);
+Imm::App::Overrides::BackgroundDrawOverride(draw);
+Imm::App::Overrides::HomeGridDrawOverride(draw);
+Imm::App::Overrides::TouchPadDrawOverride(draw);
 ```
 
 ---
 
 ## 🔔 Notify
 ```cpp
-Imm::Notify::Info(text, duration)
-Imm::Notify::Success(text, duration)
-Imm::Notify::Warn(text, duration)
-Imm::Notify::Error(text, duration)
+Imm::Notify::Info(text, duration);
+Imm::Notify::Success(text, duration);
+Imm::Notify::Warn(text, duration);
+Imm::Notify::Error(text, duration);
 ```
 ---
 
 ## 📋 Clipboard
 ```cpp
-Imm::Clipboard::Read()
-Imm::Clipboard::Set(data)
+Imm::Clipboard::Read();
+Imm::Clipboard::Set(data);
 ```
 ---
 
 ## 📂 Launch
 ```cpp
-Imm::Launch::URI(uri)
-Imm::Launch::File(file)
-Imm::Launch::Folder(folder)
+Imm::Launch::URI(uri);
+Imm::Launch::File(file);
+Imm::Launch::Folder(folder);
 ```
 
 ---
@@ -423,32 +535,32 @@ Imm::Launch::Folder(folder)
 
 ### 🖼️ Texture
 ```cpp
-Imm::DirectX::Texture::RequestCached(path, maxSize, outInfo, preferThumbnail, thumbnailMode)
-Imm::DirectX::Texture::RequestCachedByURL(url, maxSize, outInfo, preferThumbnail, thumbnailMode)
-Imm::DirectX::Texture::LoadFromFile(filename, maxSize, out_srv, out_width, out_height)
-Imm::DirectX::Texture::GetThumbnail(path, outTextureView, out_width, out_height, mode)
-Imm::DirectX::Texture::ReleaseTexture(texture)
-Imm::DirectX::Texture::ImageSize(path, out_width, out_height)
-Imm::DirectX::Texture::LoadDecodedBitmap(path, maxSize, outTextureView, out_width, out_height, format, alpha)
+Imm::DirectX::Texture::RequestCached(path, maxSize, outInfo, preferThumbnail, thumbnailMode);
+Imm::DirectX::Texture::RequestCachedByURL(url, maxSize, outInfo, preferThumbnail, thumbnailMode);
+Imm::DirectX::Texture::LoadFromFile(filename, maxSize, out_srv, out_width, out_height);
+Imm::DirectX::Texture::GetThumbnail(path, outTextureView, out_width, out_height, mode);
+Imm::DirectX::Texture::ReleaseTexture(texture);
+Imm::DirectX::Texture::ImageSize(path, out_width, out_height);
+Imm::DirectX::Texture::LoadDecodedBitmap(path, maxSize, outTextureView, out_width, out_height, format, alpha);
 ```
 
 ### 🧱 Context
 ```cpp
-Imm::DirectX::Context::D3DDevice()
-Imm::DirectX::Context::D3DContext()
-Imm::DirectX::Context::RenderTargetView()
-Imm::DirectX::Context::SwapChain()
-Imm::DirectX::Context::Texture2D()
+Imm::DirectX::Context::D3DDevice();
+Imm::DirectX::Context::D3DContext();
+Imm::DirectX::Context::RenderTargetView();
+Imm::DirectX::Context::SwapChain();
+Imm::DirectX::Context::Texture2D();
 ```
 
 ### 🧙 Shader
 ```cpp
-Imm::DirectX::Shader::CompileFromFile(szFileName, szEntryPoint, szShaderModel, ppBlobOut)
-Imm::DirectX::Shader::LoadCompiledFromFile(filename)
-Imm::DirectX::Shader::Level()
-Imm::DirectX::Shader::VertexShaderModel()
-Imm::DirectX::Shader::PixelShaderModel()
-Imm::DirectX::Shader::LevelString()
+Imm::DirectX::Shader::CompileFromFile(szFileName, szEntryPoint, szShaderModel, ppBlobOut);
+Imm::DirectX::Shader::LoadCompiledFromFile(filename);
+Imm::DirectX::Shader::Level();
+Imm::DirectX::Shader::VertexShaderModel();
+Imm::DirectX::Shader::PixelShaderModel();
+Imm::DirectX::Shader::LevelString();
 ```
 
 ---
@@ -458,57 +570,57 @@ Imm::DirectX::Shader::LevelString()
 ### 🪟 Window
 ```cpp
 // 🔲 Begin and end ImMobile window container
-Imm::ImGuiEx::Window::Begin(flags)
-Imm::ImGuiEx::Window::End()
+Imm::ImGuiEx::Window::Begin(flags);
+Imm::ImGuiEx::Window::End();
 
 // 📁 File browser state
-Imm::ImGuiEx::Window::IsFileBrowserOpened()
+Imm::ImGuiEx::Window::IsFileBrowserOpened();
 
 // 🔄 Toggle or close specific windows by name
-Imm::ImGuiEx::Window::FlipState(name, target_state_bool)
-Imm::ImGuiEx::Window::CloseByName(name, afterClose)
+Imm::ImGuiEx::Window::FlipState(name, target_state_bool);
+Imm::ImGuiEx::Window::CloseByName(name, afterClose);
 
 // 📉 Check if minimized to avoid unwanted toggles
-Imm::ImGuiEx::Window::IsMinimized(name)
+Imm::ImGuiEx::Window::IsMinimized(name);
 
 // 🛠️ Add layout and flags options to menus
-Imm::ImGuiEx::Window::AddLayoutMenuItems(flags)
-Imm::ImGuiEx::Window::DrawWindowMenuBar(target_pointer, flags)
+Imm::ImGuiEx::Window::AddLayoutMenuItems(flags);
+Imm::ImGuiEx::Window::DrawWindowMenuBar(target_pointer, flags);
 
 // 🔙 Close window on back press (mobile UX)
-Imm::ImGuiEx::Window::CheckBackPressedAndClose(toggle)
+Imm::ImGuiEx::Window::CheckBackPressedAndClose(toggle);
 ```
 
 ### 🎛️ Elements
 ```cpp
 // 🔤 Centered text block, useful for splash messages or UIs
-Imm::ImGuiEx::Elements::TextCentered(text, offsetx, offsety)
+Imm::ImGuiEx::Elements::TextCentered(text, offsetx, offsety);
 
 // 🔡 InputText with edit popup and custom keyboard support
-Imm::ImGuiEx::Elements::InputText(label, buffer, size, flags, keyboard)
+Imm::ImGuiEx::Elements::InputText(label, buffer, size, flags, keyboard);
 
 // 🖼️ Load and render cached images with thumbnail fallback
-Imm::ImGuiEx::Elements::Image(path, outInfo, renderSize, maxSize, preferThumbnail, thumbnailMode)
+Imm::ImGuiEx::Elements::Image(path, outInfo, renderSize, maxSize, preferThumbnail, thumbnailMode);
 
 // 🧿 Render internal ImMobile icon by name
-Imm::ImGuiEx::Elements::Icon(icon, outInfo, renderSize, maxSize, preferThumbnail, thumbnailMode)
+Imm::ImGuiEx::Elements::Icon(icon, outInfo, renderSize, maxSize, preferThumbnail, thumbnailMode);
 
 // ⚡ Simplified Icon overload for quick use
-Imm::ImGuiEx::Elements::Icon(icon, renderSize, maxSize, preferThumbnail, thumbnailMode)
+Imm::ImGuiEx::Elements::Icon(icon, renderSize, maxSize, preferThumbnail, thumbnailMode);
 
 // 🌐 Auto-download and render image by URL
-Imm::ImGuiEx::Elements::ImageByURL(url, outInfo, renderSize, maxSize, preferThumbnail, thumbnailMode)
+Imm::ImGuiEx::Elements::ImageByURL(url, outInfo, renderSize, maxSize, preferThumbnail, thumbnailMode);
 
 // 🔔 Custom notification bar with icon and optional click
-Imm::ImGuiEx::Elements::Notice(text, icon, backColor, padding, onClick)
+Imm::ImGuiEx::Elements::Notice(text, icon, backColor, padding, onClick);
 ```
 
 ### 🧭 Position
 ```cpp
 // 📐 Horizontal, vertical or full centering
-Imm::ImGuiEx::Position::CenterItemX(width, offset)
-Imm::ImGuiEx::Position::CenterItemY(height, offset)
-Imm::ImGuiEx::Position::CenterItem(width, height, offsetx, offsety)
+Imm::ImGuiEx::Position::CenterItemX(width, offset);
+Imm::ImGuiEx::Position::CenterItemY(height, offset);
+Imm::ImGuiEx::Position::CenterItem(width, height, offsetx, offsety);
 ```
 
 ---
@@ -517,30 +629,30 @@ Imm::ImGuiEx::Position::CenterItem(width, height, offsetx, offsety)
 
 ### 📍 Position & Coordinates
 ```cpp
-Imm::Pointer::PointerPos()         // Get full pointer/touch position (ImVec2)
-Imm::Pointer::PointerX()           // Pointer X coordinate only
-Imm::Pointer::PointerY()           // Pointer Y coordinate only
+Imm::Pointer::PointerPos();         // Get full pointer/touch position (ImVec2)
+Imm::Pointer::PointerX();           // Pointer X coordinate only
+Imm::Pointer::PointerY();           // Pointer Y coordinate only
 ```
 
 ### ✨ Touch & Gesture Detection
 ```cpp
-Imm::Pointer::IsPointReleased()          // True if pointer/touch was just released
-Imm::Pointer::IsOnePointDetected()       // Single-touch detected (tap/drag)
-Imm::Pointer::IsTwoPointsDetected()      // Multi-touch (two fingers) detected
-Imm::Pointer::IsZoomBehaviorDetected()   // Zoom gesture behavior detected (pinch)
-Imm::Pointer::IsDoubleClickBehaviorDetected() // Double-tap detected (resets after call)
+Imm::Pointer::IsPointReleased();          // True if pointer/touch was just released
+Imm::Pointer::IsOnePointDetected();       // Single-touch detected (tap/drag)
+Imm::Pointer::IsTwoPointsDetected();      // Multi-touch (two fingers) detected
+Imm::Pointer::IsZoomBehaviorDetected();   // Zoom gesture behavior detected (pinch)
+Imm::Pointer::IsDoubleClickBehaviorDetected(); // Double-tap detected (resets after call)
 ```
 
 ### 🛠️ Behavior Controls
 ```cpp
-Imm::Pointer::SetScrollResolverState(state) // Control scroll/touch resolution (e.g., ImPlot zooming)
-Imm::Pointer::IgnoreTouchEvent(ignoreReleaseState, ignoreUICheck) // Suppress UI or release-based touch handling
+Imm::Pointer::SetScrollResolverState(state); // Control scroll/touch resolution (e.g., ImPlot zooming)
+Imm::Pointer::IgnoreTouchEvent(ignoreReleaseState, ignoreUICheck); // Suppress UI or release-based touch handling
 ```
 
 ### 🧮 Hit Testing Helpers
 ```cpp
-Imm::Pointer::IsPointInButton(point, buttonPos, buttonSize)  // Check if point is inside a rectangle (e.g., UI button)
-Imm::Pointer::IsPointInCircle(point, center, radius)         // Check if point is inside a circle (e.g., joystick/touchpad)
+Imm::Pointer::IsPointInButton(point, buttonPos, buttonSize);  // Check if point is inside a rectangle (e.g., UI button)
+Imm::Pointer::IsPointInCircle(point, center, radius);         // Check if point is inside a circle (e.g., joystick/touchpad)
 ```
 
 ---
@@ -548,9 +660,9 @@ Imm::Pointer::IsPointInCircle(point, center, radius)         // Check if point i
 ## 📦 Packages
 
 ```cpp
-Imm::Packages::Install(package)
-Imm::Packages::Register(manifest)
-Imm::Packages::Remove(id)
+Imm::Packages::Install(package);
+Imm::Packages::Register(manifest);
+Imm::Packages::Remove(id);
 ```
 
 Install, register, and remove Windows App packages.
@@ -560,11 +672,11 @@ Install, register, and remove Windows App packages.
 ## 💬 Dialogs
 
 ```cpp
-Imm::Dialogs::Input(title, text, onClose, inputRequired = false)
-Imm::Dialogs::Input(title, text, value, onClose, inputRequired = false)
-Imm::Dialogs::Notice(title, text, onDontShowAgain, onClose)
-Imm::Dialogs::Confirm(title, message, callback)
-Imm::Dialogs::Confirm(title, drawFn, callback)
+Imm::Dialogs::Input(title, text, onClose, inputRequired = false);
+Imm::Dialogs::Input(title, text, value, onClose, inputRequired = false);
+Imm::Dialogs::Notice(title, text, onDontShowAgain, onClose);
+Imm::Dialogs::Confirm(title, message, callback);
+Imm::Dialogs::Confirm(title, drawFn, callback);
 ```
 
 Display confirmation, input, and notice dialogs.
@@ -576,29 +688,29 @@ Display confirmation, input, and notice dialogs.
 ### OS
 
 ```cpp
-Imm::Device::OS::Notification(title, message)
-Imm::Device::OS::BuildString()
-Imm::Device::OS::BuildInfo(&major, &minor, &build, &revision)
+Imm::Device::OS::Notification(title, message);
+Imm::Device::OS::BuildString();
+Imm::Device::OS::BuildInfo(&major, &minor, &build, &revision);
 ```
 
 ### Hardware
 
 ```cpp
-Imm::Device::Hardware::BatteryLevel()
-Imm::Device::Hardware::TotalRAM()
-Imm::Device::Hardware::AvailableRAM()
-Imm::Device::Hardware::BluetoothState()
-Imm::Device::Hardware::BatterySaverState()
-Imm::Device::Hardware::WiFiState()
-Imm::Device::Hardware::ToggleBluetooth(state)
+Imm::Device::Hardware::BatteryLevel();
+Imm::Device::Hardware::TotalRAM();
+Imm::Device::Hardware::AvailableRAM();
+Imm::Device::Hardware::BluetoothState();
+Imm::Device::Hardware::BatterySaverState();
+Imm::Device::Hardware::WiFiState();
+Imm::Device::Hardware::ToggleBluetooth(state);
 ```
 
 ### Type
 
 ```cpp
-Imm::Device::Type::IsMobile()
-Imm::Device::Type::IsXBox()
-Imm::Device::Type::DeviceFamily()
+Imm::Device::Type::IsMobile();
+Imm::Device::Type::IsXBox();
+Imm::Device::Type::DeviceFamily();
 ```
 
 ---
@@ -606,13 +718,13 @@ Imm::Device::Type::DeviceFamily()
 ## 🌐 Online Tools
 
 ```cpp
-Imm::Online::IsOnline()
-Imm::Online::GetFileName(url, defaultName, headers)
-Imm::Online::GetResponseHeader(url, defaultName, headers, accept, notifications)
-Imm::Online::QuickDownload(url, file, fullPath, httpClient, showNotifications, headers)
-Imm::Online::GetResponse(url, accept, headers, notifyError)
-Imm::Online::DownloadResponse(url, filePath, accept, headers, notifyError)
-Imm::Online::GetDefaultDownloadClient()
+Imm::Online::IsOnline();
+Imm::Online::GetFileName(url, defaultName, headers);
+Imm::Online::GetResponseHeader(url, defaultName, headers, accept, notifications);
+Imm::Online::QuickDownload(url, file, fullPath, httpClient, showNotifications, headers);
+Imm::Online::GetResponse(url, accept, headers, notifyError);
+Imm::Online::DownloadResponse(url, filePath, accept, headers, notifyError);
+Imm::Online::GetDefaultDownloadClient();
 ```
 
 ---
@@ -620,11 +732,11 @@ Imm::Online::GetDefaultDownloadClient()
 ## 📦 GitHub Integration
 
 ```cpp
-Imm::GitHub::GetContents(user, repo, subPath, &output, accept, headers)
-Imm::GitHub::GetLatestRelease(user, repo, &output, accept, headers)
-Imm::GitHub::ShowReleasesUI(url, token)
-Imm::GitHub::ShowContentsUI(url, subPath, token)
-Imm::GitHub::ShowReadMeUI(url, token)
+Imm::GitHub::GetContents(user, repo, subPath, &output, accept, headers);
+Imm::GitHub::GetLatestRelease(user, repo, &output, accept, headers);
+Imm::GitHub::ShowReleasesUI(url, token);
+Imm::GitHub::ShowContentsUI(url, subPath, token);
+Imm::GitHub::ShowReadMeUI(url, token);
 ```
 
 ---
@@ -632,12 +744,12 @@ Imm::GitHub::ShowReadMeUI(url, token)
 ## ✏️ JSRuntime API
 
 ```cpp
-Imm::JSRuntime::LoadJSFile(file, callback, window = false, confirmation = false)
-Imm::JSRuntime::Execute(jsID, script)
-Imm::JSRuntime::Reset(jsID)
-Imm::JSRuntime::Reload(jsID)
-Imm::JSRuntime::Remove(jsID)
-Imm::JSRuntime::IsLoaded(jsID)
+Imm::JSRuntime::LoadJSFile(file, callback, window = false, confirmation = false);
+Imm::JSRuntime::Execute(jsID, script);
+Imm::JSRuntime::Reset(jsID);
+Imm::JSRuntime::Reload(jsID);
+Imm::JSRuntime::Remove(jsID);
+Imm::JSRuntime::IsLoaded(jsID);
 ```
 
 ---
@@ -645,9 +757,9 @@ Imm::JSRuntime::IsLoaded(jsID)
 ## 🔁 Async & Interval
 
 ```cpp
-Imm::Async::WaitFor(&state)
-Imm::Async::AddTask(title, type, callback)
-Imm::Async::RegisterInterval(title, type, callback)
+Imm::Async::WaitFor(&state);
+Imm::Async::AddTask(title, type, callback);
+Imm::Async::RegisterInterval(title, type, callback);
 ```
 
 ---
@@ -669,19 +781,19 @@ Each includes common helper functions such as string manipulation, color convers
 
 ### 📏 Dimensions & Scaling
 ```cpp
-Imm::Screen::Width()          // Screen width in pixels
-Imm::Screen::Height()         // Screen height in pixels
-Imm::Screen::Scale()          // UI scaling factor (useful for resolution-independent sizing)
-Imm::Screen::FontScale()      // Font scaling based on DPI / user settings
-Imm::Screen::DPI()            // Device DPI (dots per inch)
+Imm::Screen::Width();          // Screen width in pixels
+Imm::Screen::Height();         // Screen height in pixels
+Imm::Screen::Scale();          // UI scaling factor (useful for resolution-independent sizing)
+Imm::Screen::FontScale();      // Font scaling based on DPI / user settings
+Imm::Screen::DPI();            // Device DPI (dots per inch)
 ```
 
 ### 🧱 UI Layout Helpers
 ```cpp
-Imm::Screen::BottomBarSize()  // Height of the bottom navigation bar (if any)
-Imm::Screen::TopBarSize()     // Height of the top bar (if any)
-Imm::Screen::MinButtonWidth() // Minimum recommended button width (responsive design helper)
-Imm::Screen::IsLandScape()    // True if device is in landscape orientation
+Imm::Screen::BottomBarSize();  // Height of the bottom navigation bar (if any)
+Imm::Screen::TopBarSize();     // Height of the top bar (if any)
+Imm::Screen::MinButtonWidth(); // Minimum recommended button width (responsive design helper)
+Imm::Screen::IsLandScape();    // True if device is in landscape orientation
 ```
 
 ---
@@ -690,27 +802,27 @@ Imm::Screen::IsLandScape()    // True if device is in landscape orientation
 
 ### 🎵 SoundTrack
 ```cpp
-Imm::Audio::SoundTrack::Play(path)              // Play audio file (streamed)
-Imm::Audio::SoundTrack::Pause(path)             // Pause audio playback
-Imm::Audio::SoundTrack::Resume(path)            // Resume paused audio
-Imm::Audio::SoundTrack::Seek(path, seconds)     // Seek to time position
-Imm::Audio::SoundTrack::Stop(path)              // Stop specific track
-Imm::Audio::SoundTrack::StopAll()               // Stop all playing tracks
-Imm::Audio::SoundTrack::GetCurrentPosition(path)// Get current playback position
-Imm::Audio::SoundTrack::GetTotalDuration(path)  // Get total length of the track
-Imm::Audio::SoundTrack::GetRemainingTime(path)  // Time left in track
-Imm::Audio::SoundTrack::ClearCache(path)        // Clear cache for a specific track
-Imm::Audio::SoundTrack::ClearCacheAll()         // Clear all audio caches
+Imm::Audio::SoundTrack::Play(path);              // Play audio file (streamed)
+Imm::Audio::SoundTrack::Pause(path);             // Pause audio playback
+Imm::Audio::SoundTrack::Resume(path);            // Resume paused audio
+Imm::Audio::SoundTrack::Seek(path, seconds);     // Seek to time position
+Imm::Audio::SoundTrack::Stop(path);              // Stop specific track
+Imm::Audio::SoundTrack::StopAll();               // Stop all playing tracks
+Imm::Audio::SoundTrack::GetCurrentPosition(path);// Get current playback position
+Imm::Audio::SoundTrack::GetTotalDuration(path);  // Get total length of the track
+Imm::Audio::SoundTrack::GetRemainingTime(path);  // Time left in track
+Imm::Audio::SoundTrack::ClearCache(path);        // Clear cache for a specific track
+Imm::Audio::SoundTrack::ClearCacheAll();         // Clear all audio caches
 ```
 
 ### 💥 SoundEffect
 ```cpp
-Imm::Audio::SoundEffect::Play(sfx)              // Play built-in UI sound effect (default: click)
-Imm::Audio::SoundEffect::Play(path)             // Play custom SFX by path
-Imm::Audio::SoundEffect::Stop(path)             // Stop specific SFX
-Imm::Audio::SoundEffect::StopAll()              // Stop all sound effects
-Imm::Audio::SoundEffect::ClearCache(path)       // Clear cache for one SFX
-Imm::Audio::SoundEffect::ClearCacheAll()        // Clear all SFX caches
+Imm::Audio::SoundEffect::Play(sfx);              // Play built-in UI sound effect (default: click)
+Imm::Audio::SoundEffect::Play(path);             // Play custom SFX by path
+Imm::Audio::SoundEffect::Stop(path);             // Stop specific SFX
+Imm::Audio::SoundEffect::StopAll();              // Stop all sound effects
+Imm::Audio::SoundEffect::ClearCache(path);       // Clear cache for one SFX
+Imm::Audio::SoundEffect::ClearCacheAll();        // Clear all SFX caches
 ```
 
 ---
@@ -718,24 +830,24 @@ Imm::Audio::SoundEffect::ClearCacheAll()        // Clear all SFX caches
 ## 📂 Config
 
 ```cpp
-Imm::Config::SaveString(key, value)
-Imm::Config::GetString(key, def)
+Imm::Config::SaveString(key, value);
+Imm::Config::GetString(key, def);
 
-Imm::Config::SaveInt(key, value)
-Imm::Config::GetInt(key, def)
+Imm::Config::SaveInt(key, value);
+Imm::Config::GetInt(key, def);
 
-Imm::Config::SaveBool(key, value)
-Imm::Config::GetBool(key, def)
+Imm::Config::SaveBool(key, value);
+Imm::Config::GetBool(key, def);
 
-Imm::Config::SaveFloat(key, value)
-Imm::Config::GetFloat(key, def)
+Imm::Config::SaveFloat(key, value);
+Imm::Config::GetFloat(key, def);
 
-Imm::Config::SaveDouble(key, value)
-Imm::Config::GetDouble(key, def)
+Imm::Config::SaveDouble(key, value);
+Imm::Config::GetDouble(key, def);
 
-Imm::Config::SaveImVec2(key, value)
-Imm::Config::GetImVec2(key, def)
+Imm::Config::SaveImVec2(key, value);
+Imm::Config::GetImVec2(key, def);
 
-Imm::Config::SaveImVec4(key, value)
-Imm::Config::GetImVec4(key, def)
+Imm::Config::SaveImVec4(key, value);
+Imm::Config::GetImVec4(key, def);
 ```
