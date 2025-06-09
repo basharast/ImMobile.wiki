@@ -272,6 +272,8 @@ You cannot include `ImmApiProvider.h` in you `.cpp` files directly
 
 as solution I have provided some helpful APIs, storage and log ones specifically at `ImmApiProviderBridge.h`
 
+the above bridge for `CPP`, for `C` files use `ImmApiProviderBridgeC.h`
+
 you can include this file and access to the APIs, if you want more you can simply expose more.
 
 ---
@@ -348,6 +350,12 @@ Logs messages to the ImMobile extension logger.
 ---
 
 ## 💾 Storage
+
+> It's very important to replace your file stream functions with ImMobile API
+
+> ImMobile provide the exact call of the original ones, but they are internally resolved for UWP access
+
+> As mentioned you can access them through the bridge file `ImmApiProviderBridge.h` or `ImmApiProviderBridgeC.h`
 
 ### 📂 Pickers
 
