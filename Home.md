@@ -77,6 +77,9 @@ https://github.com/user-attachments/assets/55776ef2-7f9c-4280-9b45-8a0ad2df094b
   <summary><strong>Manage Files In-Place (Click Here)</strong></summary>
   <br>
 
+Note that `Cloud` section now called `GitHub` in 1.1+
+<br>
+
 https://github.com/user-attachments/assets/a69d23b0-25f4-432d-8b04-51d50363a0c3
 
 </details>
