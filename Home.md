@@ -46,10 +46,7 @@ https://github.com/user-attachments/assets/fec4877e-fdb3-4693-81d6-5457fa0d3407
 <p>Extract + Install package example with details view to check package compatibility with your devices</p>
 <strong>Notes:</strong>
 <ul>
-  <li>Default support for <code>.zip</code> (Addons may extend that)</li>
-  <li>Extract outside app folder requires 14393+</li>
-  <li>Install/register packages works fine on 10240+</li>
-  <li>This method also supports extracting <code>.appx</code> and registering</li>
+  <li>This method supports extracting <code>.appx</code> and registering</li>
   <li>Those videos show install &amp; register steps</li>
 </ul>
 
