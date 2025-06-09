@@ -33,7 +33,7 @@ https://github.com/user-attachments/assets/9f0c7eeb-746b-4a44-bada-6fd4131710c7
 </details>
 
 <details>
-  <summary><strong>Fixing UI Scale (Click Here)</strong></summary>
+  <summary><strong>Adjust DPI & Scale (Click Here)</strong></summary>
   <br>
 
 https://github.com/user-attachments/assets/fec4877e-fdb3-4693-81d6-5457fa0d3407
