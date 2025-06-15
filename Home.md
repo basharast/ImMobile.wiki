@@ -14,7 +14,7 @@ Welcome to the ImMobile wiki!
 
 ## 🛠️ Tips
 
-- [Read details guides about main UI elements](https://github.com/basharast/ImMobile/wiki/Tips-&-Guides)
+- [Read Detailed Guides & Tips](https://github.com/basharast/ImMobile/wiki/Tips-&-Guides)
 
 ## 🛠️ Usage
 
