@@ -1,7 +1,4 @@
-# 🧩 `ImmExtension` Class – Extension Entry Point
-
-Every ImMobile extension must define a class that inherits from `IExtension`. This class acts as the **entry point** to register, configure, and interact with the ImMobile runtime and UI.
-
+# 🧩 `ImmExtension`
 
 Download/Clone this template first then review the details below
 
