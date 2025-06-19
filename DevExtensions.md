@@ -230,7 +230,7 @@ ImGuiIO& io = ImGui::GetIO();
 static bool previousKeys[512] = { false };
 
 for (int key = 0; key < IM_ARRAYSIZE(io.KeysDown); ++key) {
-    // This condition to avoid sending the same key multiple times
+        // This condition to avoid sending the same key multiple times
 	if (io.KeysDown[key] != previousKeys[key]) {
 		
 	}
