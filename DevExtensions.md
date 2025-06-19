@@ -221,6 +221,22 @@ void PointerMoved(int id, float x, float y, ImPointerType type) override;
 void PointerReleased(int id, float x, float y, ImPointerType type) override;
 ```
 
+Input characters don't have custom event in the extension's events 
+
+but you can easily capture that via ImGui while rendering
+
+```cpp
+ImGuiIO& io = ImGui::GetIO();
+static bool previousKeys[512] = { false };
+
+for (int key = 0; key < IM_ARRAYSIZE(io.KeysDown); ++key) {
+    // This condition to avoid sending the same key multiple times
+	if (io.KeysDown[key] != previousKeys[key]) {
+		
+	}
+}
+```
+
 ---
 
 ## 🚀 URI Launch
