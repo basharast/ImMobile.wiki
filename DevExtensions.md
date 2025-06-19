@@ -50,7 +50,7 @@ void Initialize(ImmApiProvider* apiProvider) override;
 ```
 
 - Called after ImMobile sets up internal fields.
-- Use `apiProvider` to access ImMobile's `apiFunctions`.
+- Use `Imm::` namespace to access ImMobile's `apiProvider` functions.
 
 ---
 
