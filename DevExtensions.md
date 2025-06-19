@@ -95,6 +95,8 @@ Use this to register:
   });
   ```
 
+> This is the most safe in between phase that you can use to initial some stuff you want as well
+
 ---
 
 ## ➕ `Addons()`
