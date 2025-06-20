@@ -137,7 +137,7 @@ because not all extension do require a GUI, so you need to predict that based on
 
 as example BingWallpaper designed to be set on startup and it will auto load and easily change your background
 
-you get very much confused looking for GUI/Options for it, but it made to be much easier than that.
+you will be very much confused looking for GUI/Options for it, but it made to be much easier than that.
 
 ![ExtensionsSmall](https://github.com/user-attachments/assets/2280b013-7a93-4cf1-986b-a1e8dd0e81db)
 
