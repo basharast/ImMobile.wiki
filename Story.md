@@ -477,7 +477,7 @@ It’s fast, lightweight, and far easier to use than C++ for small tweaks.
 
 ---
 
-## 🖼️ Image Loading & EXIF Hell
+## 🖼️ Image Loading & EXIF
 
 I added wallpaper image support and suddenly... **camera photos were flipped**.
 
@@ -485,7 +485,7 @@ Turns out: EXIF Orientation is a thing.
 
 So I wrote logic to detect EXIF tags, rotate as needed, and cache the result.
 
-I later found WinRT has APIs to handle this. Too late. 😅
+I later found WinRT has APIs to handle this.
 
 But it works now. Even huge images are compressed + cached.
 
