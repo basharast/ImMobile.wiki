@@ -427,7 +427,7 @@ Menus? They were tricky. I had to simulate click events over multiple frames to 
 
 ---
 
-## 🔠 Font Madness
+## 🔠 Fonts Management
 
 Mixed fonts can be a **RAM killer**. I thought adding FontAwesome would be simple.
 
