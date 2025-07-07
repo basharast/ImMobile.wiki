@@ -49,7 +49,7 @@ Starting from 1.2, ImMobile enabled by default to skip duplicated frames
 
 this may impact your realtime drawing if you're updating image as example
 
-there are many way to trick the cache and force update like
+there are many ways to trick the cache and force update like
 
 ```cpp
 void ForceImGuiVertexUpdate() {
