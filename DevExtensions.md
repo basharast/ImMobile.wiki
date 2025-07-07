@@ -47,7 +47,7 @@ Imm::App::Extension::Update(url, suggestedName);
 
 Starting from 1.2, ImMobile enabled by default to skip duplicated frames
 
-this may impact your realtime drawing if you're update image as example
+this may impact your realtime drawing if you're updating image as example
 
 there are many way to trick the cache and force update like
 
