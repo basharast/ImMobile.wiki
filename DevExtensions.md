@@ -54,8 +54,8 @@ there are many ways to trick the cache and force update like
 ```cpp
 void ForceImGuiVertexUpdate() {
 	float t = ImGui::GetTime();
-	ImU32 color = ImGui::GetColorU32(ImVec4(1, 1, 1, 1)); // fully transparent
-	color ^= (static_cast<int>(t * 1000) & 0xFF); // modify color slightly
+	ImU32 color = ImGui::GetColorU32(ImVec4(1, 1, 1, 1));
+	color ^= (static_cast<int>(t * 1000) & 0xFF);
 
 	ImDrawList* drawList = ImGui::GetWindowDrawList();
 	ImVec2 p = ImGui::GetCursorScreenPos();
