@@ -43,6 +43,28 @@ Imm::App::Extension::Update(url, suggestedName);
 
 ---
 
+## ⚠️ GPU Cache
+
+Starting from 1.2, ImMobile enabled by default to skip duplicated frames
+
+this may impact your realtime drawing if you're update image as example
+
+there are many way to trick the cache and force update like
+
+```cpp
+void ForceImGuiVertexUpdate() {
+	float t = ImGui::GetTime();
+	ImU32 color = ImGui::GetColorU32(ImVec4(0, 0, 0, 0)); // fully transparent
+	color ^= (static_cast<int>(t * 1000) & 0xFF); // modify color slightly
+
+	ImDrawList* drawList = ImGui::GetWindowDrawList();
+	ImVec2 p = ImGui::GetCursorScreenPos();
+	drawList->AddRect(p, ImVec2(p.x + 1, p.y + 1), color);
+}
+```
+
+---
+
 ## 🧪 `Initialize()`
 
 ```cpp
