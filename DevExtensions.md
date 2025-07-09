@@ -305,7 +305,7 @@ This template demonstrates how to use the available APIs with real use cases.
 
 ## API Providers
 
-You cannot include `ImmApiProvider.h` in you `.cpp` files directly
+You cannot include `ImmApiProvider.h` in your `.cpp` files directly
 
 as solution I have provided some helpful APIs, storage and log ones specifically at `ImmApiProviderBridge.h`
 
