@@ -170,7 +170,7 @@ Imm::ImGuiEx::Window::End();
 
 you can also register your free draw override
 
-this preffered to be made at `Register` no inside render loop
+this preffered to be made at `Register` not inside render loop
 
 helpful to start draw someting once the extension loaded
 
