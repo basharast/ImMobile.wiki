@@ -346,6 +346,12 @@ beside ImMobile was having another extra file opened during the test
 
 <img width="650" height="361" alt="CPPXNET" src="https://github.com/user-attachments/assets/10e669eb-cd64-467f-9895-5774bc7dc34e" />
 
+The XAML elements (specifically text input) demand way too much RAM that make the app lagging too much
+
+not to mentioned the extra left over RAM that depends on the GC to clean up later, 
+
+this was very serious when we are dealing the device has limited hardware
+
 ### More
 After integrating [ImGuiColorTextEdit](https://github.com/BalazsJako/ImGuiColorTextEdit), though, I encountered a new set of challenges — especially around mobile use cases:
 
