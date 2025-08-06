@@ -62,7 +62,7 @@ I had 2 projects coding on them in the same time, the main one Windows 10 (WinRT
 https://github.com/user-attachments/assets/f86cf92d-b84f-4c85-b172-9e89a890608f
 
 
-Generally after setting the bases during the early development I put 8.1 version on hold to boost the main one
+Generally after setting the bases during the early development I had to put 8.1 version on hold to boost the main one
 
 it's hard and very much time consuming.. later it took nearly 30+ days (~2 month) to port the whole thing to 8.1 with more challenging issues.
 
