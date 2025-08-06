@@ -339,6 +339,14 @@ It completely changed how I viewed programming languages and any future UI frame
 
 Of course, major credit goes to **BalazsJako**, the developer of ImGuiColorTextEdit. If the implementation hadn’t been done so well, none of this would’ve been possible — the environment doesn’t make things "magically fast" on its own.
 
+### Example (Below)
+Example on memory usage, same file opened using ImMobile (CPP) and WUT (.NET)
+
+beside ImMobile was having another extra file opened during the test
+
+<img width="650" height="361" alt="CPPXNET" src="https://github.com/user-attachments/assets/10e669eb-cd64-467f-9895-5774bc7dc34e" />
+
+### More
 After integrating [ImGuiColorTextEdit](https://github.com/BalazsJako/ImGuiColorTextEdit), though, I encountered a new set of challenges — especially around mobile use cases:
 
 * Touch input caused odd selection behavior.
