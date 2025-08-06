@@ -350,7 +350,7 @@ The XAML elements (specifically text input) demand way too much RAM that make th
 
 not to mentioned the extra left over RAM that depends on the GC to clean up later, 
 
-this was very serious when we are dealing the device has limited hardware
+this was very serious when we are dealing with device has limited hardware
 
 ### More
 After integrating [ImGuiColorTextEdit](https://github.com/BalazsJako/ImGuiColorTextEdit), though, I encountered a new set of challenges — especially around mobile use cases:
