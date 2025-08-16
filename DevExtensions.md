@@ -1045,6 +1045,148 @@ the list below is what loaded by ImMobile by default:
 
 ---
 
+## Focus & Full Mode
+There are many cases you want to toggle between the window mode to full mode
+
+this is helpful for gaming and emulation as example, however some issues you may face
+
+when you switch full mode state you may get your window in-active
+
+you can fix that by enabling `Render Always` to trick the user to keep interacting 
+
+then once the user clicked to interact the window will get focus again..
+
+below code sample on how to toggle between full & normal mode
+
+```cpp
+std::atomic<bool> gamingModeState = false;
+std::atomic<bool> demandFocus = { false };
+std::atomic<int> totalCalls = { 0 };
+
+void EnterFullScreen() {
+	if (hasFullScreen) {
+		Imm::App::UI::SetFullModeState(true);
+
+		auto currentExt = static_cast<IExtension*>(createdExtension);
+
+		if (!(currentExt->flags & ImGuiWindowFlags_RenderAlways)) {
+			currentExt->flags |= ImGuiWindowFlags_RenderAlways;
+		}
+		if (!(currentExt->flags & ImGuiWindowFlags_RequireFull)) {
+			currentExt->flags |= ImGuiWindowFlags_RequireFull;
+		}
+		if (!(currentExt->flags & ImGuiWindowFlags_NoTitleBar)) {
+			currentExt->flags |= ImGuiWindowFlags_NoTitleBar;
+		}
+		if (!(currentExt->flags & ImGuiWindowFlags_NoMove)) {
+			currentExt->flags |= ImGuiWindowFlags_NoMove;
+		}
+		if (currentExt->flags & ImGuiWindowFlags_MenuBar) {
+			currentExt->flags &= ~ImGuiWindowFlags_MenuBar;
+		}
+
+		totalCalls.store(0);
+		gamingModeState.store(true);
+		demandFocus.store(true);
+
+		ImGuiIO& io = ImGui::GetIO();
+		if (io.ConfigFlags & ImGuiConfigFlags_NavEnableKeyboard) {
+			io.ConfigFlags &= ~ImGuiConfigFlags_NavEnableKeyboard;
+		}
+	}
+}
+
+void ExitFullScreen() {
+	if (hasFullScreen) {
+		Imm::App::UI::SetFullModeState(false);
+
+		auto currentExt = static_cast<IExtension*>(createdExtension);
+
+		if (currentExt->flags & ImGuiWindowFlags_RenderAlways) {
+			currentExt->flags &= ~ImGuiWindowFlags_RenderAlways;
+		}
+		if (currentExt->flags & ImGuiWindowFlags_RequireFull) {
+			currentExt->flags &= ~ImGuiWindowFlags_RequireFull;
+		}
+		if (currentExt->flags & ImGuiWindowFlags_NoTitleBar) {
+			currentExt->flags &= ~ImGuiWindowFlags_NoTitleBar;
+		}
+		if (currentExt->flags & ImGuiWindowFlags_NoMove) {
+			currentExt->flags &= ~ImGuiWindowFlags_NoMove;
+		}
+		if (!(currentExt->flags & ImGuiWindowFlags_MenuBar)) {
+			currentExt->flags |= ImGuiWindowFlags_MenuBar;
+		}
+
+		totalCalls.store(0);
+		gamingModeState.store(false);
+		demandFocus.store(true);
+
+		// Add keyboard navigation flag back
+		ImGuiIO& io = ImGui::GetIO();
+		if (!(io.ConfigFlags & ImGuiConfigFlags_NavEnableKeyboard)) {
+			io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
+		}
+	}
+}
+
+void Render() override {
+	// Its better to build window with (Imm::ImGuiEx::Window)
+	// this will allow ImMobile to apply its own windows behavior
+
+	if (Imm::ImGuiEx::Window::Begin(flags)) {
+		if (ImGui::IsWindowFocused()) {
+			if (!isFlagsReleaseInProgress && !isFlagsReStored && flags & ImGuiWindowFlags_RenderAlways) {
+				isFlagsReleaseInProgress = true;
+				isFlagsReStored = true;
+				concurrency::create_task([&] {
+					std::this_thread::sleep_for(std::chrono::milliseconds(250));
+					flags ^= ImGuiWindowFlags_RenderAlways;
+					isFlagsReleaseInProgress = false;
+					});
+			}
+		}
+
+		if (demandFocus.load(std::memory_order_relaxed)) {
+			auto window = ImGui::GetCurrentWindow();
+			if (window) {
+				ImGui::BringWindowToFocusFront(window);
+			}
+			totalCalls.fetch_add(1, std::memory_order_relaxed);
+
+			if (gamingModeState.load(std::memory_order_relaxed)) {
+				ImGui::SetWindowSize(ImVec2(Imm::Screen::Width(), Imm::Screen::Height()), ImGuiCond_Always);
+			}
+			else {
+				ImGui::SetWindowSize(ImVec2(Imm::Screen::Width(), Imm::Screen::Height() - Imm::Screen::BottomBarSize()), ImGuiCond_Always);
+			}
+
+			if (totalCalls.load(std::memory_order_relaxed) < 120) {
+				ForceImGuiVertexUpdate();
+			}
+			else {
+				demandFocus.store(false);
+			}
+		}
+
+	}
+	else {
+		// Window is not active
+		// to force always draw add `ImGuiWindowFlags_RenderAlways` to flags
+
+		if (demandFocus.load(std::memory_order_relaxed)) {
+			if (!(flags & ImGuiWindowFlags_RenderAlways)) {
+				flags |= ImGuiWindowFlags_RenderAlways;
+				isFlagsReStored = false;
+			}
+		}
+	}
+	Imm::ImGuiEx::Window::End();
+}
+```
+
+---
+
 > More may available in the official template, 
 
 > follow the same construct way I used to inspect them, 
