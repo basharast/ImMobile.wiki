@@ -903,6 +903,8 @@ Imm::Config::SaveImVec4(key, value);
 Imm::Config::GetImVec4(key, def);
 ```
 
+> To avoid conflicts use unique names, ImMobile don't add any prefix to the key
+
 ---
 
 ## 🅰️ Font Icons
