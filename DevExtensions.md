@@ -1045,7 +1045,7 @@ the list below is what loaded by ImMobile by default:
 
 ---
 
-🖥️ ## Focus & Full Mode
+## 🖥️ Focus & Full Mode
 There are many cases you want to toggle between the window mode to full mode
 
 this is helpful for gaming and emulation as example, however some issues you may face
