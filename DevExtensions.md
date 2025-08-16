@@ -1056,12 +1056,15 @@ you can fix that by enabling `Render Always` to trick the user to keep interacti
 
 then once the user clicked to interact the window will get focus again..
 
-below code sample on how to toggle between full & normal mode
+below code basic sample on how to toggle between full & normal mode
 
 ```cpp
+bool hasFullScreen = true;
 std::atomic<bool> gamingModeState = false;
 std::atomic<bool> demandFocus = { false };
 std::atomic<int> totalCalls = { 0 };
+bool isFlagsReleaseInProgress = false;
+bool isFlagsReStored = true;
 
 void EnterFullScreen() {
 	if (hasFullScreen) {
