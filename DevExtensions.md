@@ -595,6 +595,8 @@ Imm::DirectX::Texture::ImageSize(path, out_width, out_height);
 Imm::DirectX::Texture::LoadDecodedBitmap(path, maxSize, outTextureView, out_width, out_height, format, alpha);
 ```
 
+> Cached images handled by cache life cycle and will auto cleanup, you don't have to do anything
+
 ### 🧱 Context
 ```cpp
 Imm::DirectX::Context::D3DDevice();
