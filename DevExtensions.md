@@ -596,6 +596,7 @@ Imm::DirectX::Texture::LoadDecodedBitmap(path, maxSize, outTextureView, out_widt
 ```
 
 > Cached images handled by cache life cycle and will auto cleanup, you don't have to do anything
+
 > Monitor textures cache from Options -> Lab -> Monitors
 
 ### 🧱 Context
