@@ -1161,11 +1161,15 @@ void Render() override {
 			}
 			totalCalls.fetch_add(1, std::memory_order_relaxed);
 
+			ImGuiIO& io = ImGui::GetIO();
+			ImVec2 screenSize = io.DisplaySize;
+
 			if (gamingModeState.load(std::memory_order_relaxed)) {
-				ImGui::SetWindowSize(ImVec2(Imm::Screen::Width(), Imm::Screen::Height()), ImGuiCond_Always);
+				ImGui::SetWindowSize(screenSize, ImGuiCond_Always);
 			}
 			else {
-				ImGui::SetWindowSize(ImVec2(Imm::Screen::Width(), Imm::Screen::Height() - Imm::Screen::BottomBarSize()), ImGuiCond_Always);
+				screenSize.y -= Imm::Screen::BottomBarSize();
+				ImGui::SetWindowSize(screenSize, ImGuiCond_Always);
 			}
 
 			if (totalCalls.load(std::memory_order_relaxed) < 120) {
