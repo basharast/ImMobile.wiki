@@ -1,3 +1,31 @@
+## Access
+
+### SDCard
+
+You may enter in case that ImMobile will fail to copy files from SDCard
+
+even if you can browse the files it doesn't mean you're able to manage them
+
+in Quick Access or This Phone tree, there option called `Add Access`
+
+this option help to gain full access to the desire folder/drive
+
+always ensure to perform this step even if you can access the files
+
+<img width="495" height="130" alt="image" src="https://github.com/user-attachments/assets/e26a2560-af67-4da3-87e3-d091ebcb18b2" />
+
+### ImMobile Data
+
+If you navigated to another folder than the default startup folder (ImMobile data)
+
+you possible may lost to back again to that folder
+
+this folder called `LocalState`, you can always navigate to it from `Quick Access` tree
+
+<img width="491" height="279" alt="image" src="https://github.com/user-attachments/assets/b5238087-35ee-4871-97c6-8ff680ddb1ba" />
+
+---
+
 ## Files
 
 ### Quick Actions
