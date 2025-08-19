@@ -26,6 +26,26 @@ this folder called `LocalState`, you can always navigate to it from `Quick Acces
 
 ---
 
+## Window Focus
+
+ImMobile handle windows in complicated way to ensure it can focus back to the desire window
+
+however it still not fully accurate, so you may have cases like clicking on tab and it doesn't response
+
+this happens in extensions windows or when you toggle some other windows 
+
+when the tap doesn't switch or do the desire actions (multiple times) it mean the window isn't in focus mode
+
+just keep attention to the window title bar, if it wasn't highlighted (colored) and was `black` or `gray`
+
+this mean the window isn't in focus mode, and ImMobile just uses the touch protection to avoid sending any action to it
+
+to claim the focus back just click on the window body (any empty) area, and everything should back to normal
+
+https://github.com/user-attachments/assets/cd208bd5-92a6-480f-a477-cb8a70563d2a
+
+---
+
 ## Files
 
 ### Quick Actions
