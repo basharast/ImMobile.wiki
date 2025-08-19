@@ -18,7 +18,7 @@ always ensure to perform this step even if you can access the files
 
 If you navigated to another folder than the default startup folder (ImMobile data)
 
-you possible may lost to back again to that folder
+you possibly may lost to back again to that folder
 
 this folder called `LocalState`, you can always navigate to it from `Quick Access` tree
 
