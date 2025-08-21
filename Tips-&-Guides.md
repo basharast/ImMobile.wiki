@@ -53,7 +53,7 @@ this mean the window isn't in focus mode, and ImMobile just uses the touch prote
 
 to claim the focus back just click on the window body (any empty) area, and everything should back to normal
 
-https://github.com/user-attachments/assets/cd208bd5-92a6-480f-a477-cb8a70563d2a
+![chrome_sfA30WcJI3](https://github.com/user-attachments/assets/d65634b7-034d-410a-96bc-41583aab3e13)
 
 ---
 
