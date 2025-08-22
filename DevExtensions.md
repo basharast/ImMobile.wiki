@@ -1062,6 +1062,9 @@ then once the user clicked to interact the window will get focus again..
 
 below code basic sample on how to toggle between full & normal mode
 
+<details>
+<summary>Click to expand C++ code</summary>
+
 ```cpp
 bool hasFullScreen = true;
 std::atomic<bool> gamingModeState = false;
@@ -1102,7 +1105,9 @@ void EnterFullScreen() {
 		}
 	}
 }
+```
 
+```cpp
 void ExitFullScreen() {
 	if (hasFullScreen) {
 		Imm::App::UI::SetFullModeState(false);
@@ -1136,7 +1141,9 @@ void ExitFullScreen() {
 		}
 	}
 }
+```
 
+```cpp
 void Render() override {
 	// Its better to build window with (Imm::ImGuiEx::Window)
 	// this will allow ImMobile to apply its own windows behavior
@@ -1194,6 +1201,183 @@ void Render() override {
 	}
 	Imm::ImGuiEx::Window::End();
 }
+```
+
+</details>
+
+---
+
+## 🧾 Startup & Home
+
+By default ImMobile don't enable extension as startup nor for home grid 
+
+if you want to shorten that for the user make sure to enable that by code
+
+below is how ImMobile handle that:
+
+<details>
+<summary>Windows 10 Template (Click)</summary>
+
+```cpp
+// For Windows 10 Template
+std::map<std::string, bool> gridItemsState;
+void saveAddonsHomeGridState() {
+	// Convert map to JSON
+	nlohmann::json jsonObj = gridItemsState;
+
+	std::string homeGridConfigs = Imm::Storage::Locations::DataFolder() + "\\configs\\addons.json";
+
+	// Open file in write mode
+	FILE* file = Imm::Storage::Stream::FileGetStream(homeGridConfigs, "w+");
+	if (!file) {
+		std::cerr << "Could not open file for writing\n";
+		Imm::Logger::Error("Could not open file for writing (addons.json)\n");
+		return;
+	}
+
+	// Write JSON to file
+	Imm::Storage::Stream::fputs(jsonObj.dump().c_str(), file);
+
+	// Close the file
+	Imm::Storage::Stream::fclose(file);
+}
+
+void LoadAddonsHomeGridState() {
+	std::string homeGridConfigs = Imm::Storage::Locations::DataFolder() + "\\configs\\addons.json";
+	// Open file in read mode
+	FILE* file = Imm::Storage::Stream::FileGetStream(homeGridConfigs, "r");
+	if (!file) {
+		std::cerr << "Could not open file for reading\n";
+		Imm::Logger::Warn("Could not open file for reading (addons.json)");
+		return;
+	}
+
+	// Read file content into a string
+	std::string jsonString;
+	char buffer[256];
+	while (Imm::Storage::Stream::fgets(buffer, sizeof(buffer), file)) {
+		jsonString += buffer;
+	}
+
+	// Close the file
+	Imm::Storage::Stream::fclose(file);
+
+	// Parse the JSON string back to a map
+	nlohmann::json jsonObj = nlohmann::json::parse(jsonString);
+	gridItemsState.clear();
+	gridItemsState = jsonObj.get<std::map<std::string, bool>>();
+}
+```
+
+</details>
+
+<details>
+<summary>Windows 8.1 Template (Click)</summary>
+
+```cpp
+// For Windows 8.1 Template 
+
+std::map<std::string, bool> gridItemsState;
+void saveAddonsHomeGridState() {
+	picojson::object jsonObj;
+
+	// Manually insert map values
+	for (const auto& pair : gridItemsState) {
+		jsonObj[pair.first] = picojson::value(pair.second);
+	}
+
+	std::string homeGridConfigs = Imm::Storage::Locations::DataFolder() + "\\configs\\addons.json";
+
+	FILE* file = Imm::Storage::Stream::FileGetStream(homeGridConfigs, "w+");
+	if (!file) {
+		std::cerr << "Could not open file for writing\n";
+		Imm::Logger::Error("Could not open file for writing (addons.json)\n");
+		return;
+	}
+
+	std::string jsonStr = picojson::value(jsonObj).serialize();
+	Imm::Storage::Stream::fputs(jsonStr.c_str(), file);
+	Imm::Storage::Stream::fclose(file);
+}
+
+void LoadAddonsHomeGridState() {
+	std::string homeGridConfigs = Imm::Storage::Locations::DataFolder() + "\\configs\\addons.json";
+	FILE* file = Imm::Storage::Stream::FileGetStream(homeGridConfigs, "r");
+	if (!file) {
+		std::cerr << "Could not open file for reading\n";
+		Imm::Logger::Warn("Could not open file for reading (addons.json)");
+		return;
+	}
+
+	std::string jsonString;
+	char buffer[256];
+	while (Imm::Storage::Stream::fgets(buffer, sizeof(buffer), file)) {
+		jsonString += buffer;
+	}
+	Imm::Storage::Stream::fclose(file);
+
+	picojson::value jsonVal;
+	std::string err = picojson::parse(jsonVal, jsonString);
+	if (!err.empty()) {
+		std::cerr << "JSON parse error: " << err << "\n";
+		Imm::Logger::Error("JSON parse error in addons.json: " + err);
+		return;
+	}
+
+	gridItemsState.clear();
+	if (!jsonVal.is<picojson::object>()) {
+		std::cerr << "Invalid JSON format\n";
+		Imm::Logger::Error("Invalid JSON format in addons.json");
+		return;
+	}
+
+	const picojson::object& jsonObj = jsonVal.get<picojson::object>();
+	for (const auto& pair : jsonObj) {
+		if (pair.second.is<bool>()) {
+			gridItemsState[pair.first] = pair.second.get<bool>();
+		}
+	}
+}
+```
+
+</details>
+
+Now to enable home grid do this (at `Register` phase)
+
+```cpp
+// HomeGrid
+LoadAddonsHomeGridState();
+if (gridItemsState.find(id) != gridItemsState.end()) {
+	gridItemsState[id] = true;
+}
+else {
+	gridItemsState.insert({ id , true });
+}
+saveAddonsHomeGridState();
+gridItemsState.clear();
+Imm::Logger::Warn("ImmExt HomeGrid Enabled");
+```
+
+for startup it's much simple for now (at `Register` phase)
+
+```cpp
+// Startup
+std::string startupPath = Imm::Storage::Locations::StartupFolder();
+Imm::Storage::Stream::FilePutContents(startupPath + "\\ImmExtFile.dll.imms", "", false, true);
+Imm::Logger::Warn("ImmExt Startup Enabled");
+```
+
+the file name (`ImmExtFile.dll.imms`) depends on your extension output name 
+
+to do that only once after first install
+
+```cpp
+if (!Imm::Config::GetBool("myext_secondload", false)) {
+	Imm::Config::SaveBool("myext_secondload", true);
+
+	// Do stuff for first time
+}
+
 ```
 
 ---
