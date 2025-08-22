@@ -1369,13 +1369,13 @@ Imm::Logger::Warn("ImmExt Startup Enabled");
 
 the file name (`ImmExtFile.dll.imms`) depends on your extension output name 
 
-to do that only once after first install
+To do that only once on first start perform those  (at `Register` phase)
 
 ```cpp
 if (!Imm::Config::GetBool("myext_secondload", false)) {
 	Imm::Config::SaveBool("myext_secondload", true);
 
-	// Do stuff for first time
+	// Do stuff for first start only
 }
 
 ```
