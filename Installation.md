@@ -24,6 +24,12 @@ On desktop a certificate need to be installed,
 
 ---
 
+### XBOX
+
+No version available due to no demand for it
+
+---
+
 ### Mobile 10
 
 Download single package ends with `W10M`, it should be easy to install
