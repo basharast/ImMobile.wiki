@@ -4,10 +4,11 @@ Welcome to the ImMobile wiki!
 
 ## 📖 General
 
+- 🧰 [Installation](https://github.com/basharast/ImMobile/wiki/Installation)   
 - 📜 [About (Credits)](https://github.com/basharast/ImMobile/wiki/Credits)  
 - 📚 [ImMobile Story](https://github.com/basharast/ImMobile/wiki/Story)  
 - 🔐 [Privacy Statement](https://github.com/basharast/ImMobile/wiki/Privacy) 
-- 🧰 [Installation](https://github.com/basharast/ImMobile/wiki/Installation)   
+
 
 ## 🧪 Development
 
