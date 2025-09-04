@@ -28,6 +28,7 @@
 
 ## 🙏 Special Thanks
 - [Gustave Monce](https://github.com/gus33000)
+- [LV](https://t.me/LV_LUXURY) (Legacy hardware testing)
 
 ---
 
