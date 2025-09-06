@@ -16,7 +16,8 @@ Welcome to the ImMobile wiki!
 
 ## 🛠️ Tips
 
-- [Read Detailed Guides & Tips](https://github.com/basharast/ImMobile/wiki/Tips-&-Guides)
+- [Detailed Guides & Tips](https://github.com/basharast/ImMobile/wiki/Tips-&-Guides)
+- [Package Management (Demo)](https://t.me/Windows10Phone/332980)
 
 ## 🛠️ Usage
 
