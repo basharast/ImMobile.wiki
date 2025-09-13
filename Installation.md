@@ -65,7 +65,7 @@ but was marked like this so normal users can recognize it easily
 
 You can find easy to download links at [ImMobile Website](http://imm.astifan.online/)
 
-<img width="967" height="530" alt="image" src="https://github.com/user-attachments/assets/1ea8313f-4ee0-493c-9a97-57b066189155" />
+<img width="967" alt="image" src="https://github.com/user-attachments/assets/1ea8313f-4ee0-493c-9a97-57b066189155" />
 
 ---
 
@@ -79,7 +79,7 @@ go to the `Render` settings at `ImMobile Settings` then disabled `Force 60 FPS`
 
 also enable `Limit FPS to 30`, avoid `FPS Sleep` unless you have very bad performance
 
-<img width="487" height="306" alt="image" src="https://github.com/user-attachments/assets/53802b25-12f4-48df-aff9-d2eb746d24ee" />
+<img width="487" alt="image" src="https://github.com/user-attachments/assets/53802b25-12f4-48df-aff9-d2eb746d24ee" />
 
 
 Also as extra you can reduce the `DPI` scale, it can improve the speed and reduce GPU load
