@@ -344,7 +344,7 @@ Example on memory usage, same file opened using ImMobile (CPP) and WUT (.NET)
 
 beside ImMobile was having another extra file opened during the test
 
-<img width="650" height="361" alt="CPPXNET" src="https://github.com/user-attachments/assets/10e669eb-cd64-467f-9895-5774bc7dc34e" />
+<img width="650" alt="CPPXNET" src="https://github.com/user-attachments/assets/10e669eb-cd64-467f-9895-5774bc7dc34e" />
 
 The XAML elements (specifically text input) demand way too much RAM that make the app lagging too much
 
