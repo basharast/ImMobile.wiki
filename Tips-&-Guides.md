@@ -12,7 +12,7 @@ this option help to gain full access to the desire folder/drive
 
 always ensure to perform this step even if you can access the files
 
-<img width="495" height="130" alt="image" src="https://github.com/user-attachments/assets/e26a2560-af67-4da3-87e3-d091ebcb18b2" />
+<img width="495" alt="image" src="https://github.com/user-attachments/assets/e26a2560-af67-4da3-87e3-d091ebcb18b2" />
 
 
 
@@ -22,7 +22,7 @@ although you can see that with the `Files` from home grid,
 
 this is easy to fix, just ensure to have your desire folder at SDCard bookmarked so you can access to it from `Quick Access`
 
-<img width="488" height="95" alt="image" src="https://github.com/user-attachments/assets/6e031dfb-f9a4-4dc4-9342-5ee82abb7c1c" />
+<img width="488" alt="image" src="https://github.com/user-attachments/assets/6e031dfb-f9a4-4dc4-9342-5ee82abb7c1c" />
 
 
 ### ImMobile Data
@@ -33,7 +33,7 @@ you possibly may lost to back again to that folder
 
 this folder called `LocalState`, you can always navigate to it from `Quick Access` tree
 
-<img width="491" height="279" alt="image" src="https://github.com/user-attachments/assets/b5238087-35ee-4871-97c6-8ff680ddb1ba" />
+<img width="491" alt="image" src="https://github.com/user-attachments/assets/b5238087-35ee-4871-97c6-8ff680ddb1ba" />
 
 ---
 
