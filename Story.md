@@ -6,6 +6,11 @@ Welcome to the story behind **NTU (NT Universal)** — my attempt to create a tr
 
 This project is powered by **C++** and **ImGui** — a combination chosen for raw performance and flexibility. I want to take you through the journey — the problems I faced, the technical trenches I fell into, and the solutions I came up with, often through sheer persistence rather than perfection.
 
+This post from my conversations when I was in very early stages, most parts of NTU were only thoughts/ideas
+
+![photo_2025-08-15_13-14-15](https://github.com/user-attachments/assets/dc946376-d4af-4bbf-b558-4abf1aeabc44)
+
+
 ---
 
 ## 🚀 The Idea Behind NTU
