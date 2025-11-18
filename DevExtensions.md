@@ -130,6 +130,8 @@ void Addons() override;
 Register UI **addon icons** with action handlers:
 
 ```cpp
+// Whether use FA icon, internal image or URL
+// std::string internalIcon = Imm::Storage::Locations::InstallationFolder() + "\\Assets\\Icons\\Menus\\web-java.png";
 Imm::App::Extension::RegisterAddonItem("ImmExt", ICON_FA_WRENCH, [&]() {
     ToggleGUI();
 });
