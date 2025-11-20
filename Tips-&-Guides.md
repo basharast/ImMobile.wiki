@@ -15,16 +15,6 @@ always ensure to perform this step even if you can access the files
 <img width="495" alt="image" src="https://github.com/user-attachments/assets/e26a2560-af67-4da3-87e3-d091ebcb18b2" />
 
 
-
-Another similar issue may occur (internal bug), that when you try to pick folder from SDCard it may don't show root items
-
-although you can see that with the `Files` from home grid, 
-
-this is easy to fix, just ensure to have your desire folder at SDCard bookmarked so you can access to it from `Quick Access`
-
-<img width="488" alt="image" src="https://github.com/user-attachments/assets/6e031dfb-f9a4-4dc4-9342-5ee82abb7c1c" />
-
-
 ### ImMobile Data
 
 If you navigated to another folder than the default startup folder (ImMobile data)
