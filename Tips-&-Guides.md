@@ -164,7 +164,7 @@ ImMobile allow to develop extension as `DLL` files then load them
 there are many ways to load or install extension inside ImMobile:
 
 - Just open it from files manager to install
-- Use `Library` tab from Extension window (Called `Addons` at home grid)
+- Use `Installed` tab from Extension window (Called `Addons` at home grid)
 - Use `Online` tab for quick download and install
 
 > The first option allow you to run extension in place quickly but only if you have root access, otherwise it fail
