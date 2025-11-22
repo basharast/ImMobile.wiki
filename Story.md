@@ -197,7 +197,7 @@ Honestly, I could go on forever with touch-related headaches — but these are t
 
 ---
 
-## 🪟 The Windowing System
+## 🖥 The Windowing System
 
 Since this environment is becoming a standalone platform, I wanted it to feel more like a **desktop experience** — multiple windows, taskbar, minimize/maximize behavior, and all the management that comes with it.
 
