@@ -28,6 +28,8 @@ this folder called `LocalState`, you can always navigate to it from `Quick Acces
 
 ## Window Focus
 
+> ⚠️The new UI has better tabs system but better to understand focus idea
+
 ImMobile handle windows in complicated way to ensure it can focus back to the desire window
 
 however it still not fully accurate, so you may have cases like clicking on tab and it doesn't response
