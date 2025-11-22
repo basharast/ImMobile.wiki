@@ -12,18 +12,17 @@ this option help to gain full access to the desire folder/drive
 
 always ensure to perform this step even if you can access the files
 
-<img width="495" alt="image" src="https://github.com/user-attachments/assets/e26a2560-af67-4da3-87e3-d091ebcb18b2" />
-
+<img width="491" alt="479506268-e26a2560-af67-4da3-87e3-d091ebcb18b2" src="https://github.com/user-attachments/assets/a32bbd5c-3e8f-4850-8a7b-475af4658ca2" />
 
 ### ImMobile Data
 
 If you navigated to another folder than the default startup folder (ImMobile data)
 
-you possibly may lost to back again to that folder
+you may get confused to back again to that folder
 
 this folder called `LocalState`, you can always navigate to it from `Quick Access` tree
 
-<img width="491" alt="image" src="https://github.com/user-attachments/assets/b5238087-35ee-4871-97c6-8ff680ddb1ba" />
+<img width="491" alt="479507168-b5238087-35ee-4871-97c6-8ff680ddb1ba" src="https://github.com/user-attachments/assets/9aaee8ee-79b3-483c-89d3-ede66f4423e0" />
 
 ---
 
