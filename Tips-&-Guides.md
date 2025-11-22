@@ -188,7 +188,7 @@ as example BingWallpaper designed to be set on startup and it will auto load and
 
 you will be very much confused looking for GUI/Options for it, but it made to be much easier than that.
 
-![455247669-2280b013-7a93-4cf1-986b-a1e8dd0e81db](https://github.com/user-attachments/assets/6cd3ffa3-8201-4e03-9a4b-9936a2606029)
+![455247669-2280b013-7a93-4cf1-986b-a1e8dd0e81db](https://github.com/user-attachments/assets/e9872846-3b56-488e-85c2-d42b08918d09)
 
 ### Add Extension
 
