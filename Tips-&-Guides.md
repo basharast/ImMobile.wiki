@@ -60,8 +60,7 @@ To use ImMobile files manager, there are few points you should understand to nev
 
 Below image explain where the icons exists
 
-![FilesSmall](https://github.com/user-attachments/assets/deb612e2-70b9-4cd8-8a29-7409df875681)
-
+![455246220-deb612e2-70b9-4cd8-8a29-7409df875681](https://github.com/user-attachments/assets/f844ebc3-0742-4dfd-a19d-1307e11e8e96)
 
 ### Context Menu
 
@@ -188,8 +187,7 @@ as example BingWallpaper designed to be set on startup and it will auto load and
 
 you will be very much confused looking for GUI/Options for it, but it made to be much easier than that.
 
-![ExtensionsSmall](https://github.com/user-attachments/assets/2280b013-7a93-4cf1-986b-a1e8dd0e81db)
-
+![455247669-2280b013-7a93-4cf1-986b-a1e8dd0e81db](https://github.com/user-attachments/assets/6cd3ffa3-8201-4e03-9a4b-9936a2606029)
 
 ### Add Extension
 
