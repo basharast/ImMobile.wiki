@@ -24,6 +24,10 @@ this folder called `LocalState`, you can always navigate to it from `Quick Acces
 
 <img width="491" alt="479507168-b5238087-35ee-4871-97c6-8ff680ddb1ba" src="https://github.com/user-attachments/assets/9aaee8ee-79b3-483c-89d3-ede66f4423e0" />
 
+Or in recent ImMobile builds there is `Home` shortcut for that
+
+<img width="540" alt="wp_ss_20251130_0001" src="https://github.com/user-attachments/assets/78ef5f80-5067-4b91-b1c4-115400e8e020" />
+
 ---
 
 ## Window Focus
