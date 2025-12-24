@@ -29,7 +29,7 @@
 ## 🙏 Special Thanks
 
 - [Gustave Monce](https://github.com/gus33000)
-- Louis Vuitton (Legacy hardware testing)
+- [LV](https://t.me/LV_LUXURY) (Legacy hardware testing)
 - [Frederic Gette](https://github.com/fredericGette) (For his support & donation)
 
 ---
