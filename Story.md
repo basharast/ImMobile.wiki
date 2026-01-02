@@ -424,4 +424,73 @@ Eventually, I implemented a custom solution (involving some modifications to ImG
 
 ---
 
-TBC....
+## 🧵 Background Tasks
+
+To avoid blocking the UI, I designed an asynchronous queue system that processes tasks in the background.
+
+Initially, I assumed that three queues would be sufficient; however, real-world usage quickly showed that at least five queues were required to properly handle actual workloads.
+
+Even with five queues, there are still some edge cases that would benefit from a more dynamic solution. That said, the current approach is stable and effective for now.
+
+The reason NTU requires multiple queues is that many tasks are directly tied to normal user behavior. For example, a user may browse files while assets are downloading, or the application may need to generate image or thumbnail previews on demand. Each of these small, micro-level processes needs to be dispatched to a different queue to prevent blocking or contention.
+
+I intentionally avoided designing a system that allows unlimited background tasks, and I do not plan to do so. Allowing too many concurrent background processes would force users to wait longer, and on low-end ARM SoC hardware in particular, excessive async workloads can cause significant throttling. For instance, triggering multiple downloads must be strictly routed to the appropriate queue, and the same rule applies to file-related tasks.
+
+One important aspect that was missing early in development was my lack of awareness of the atomic type (for bool, int, and similar primitives). Using atomics could have prevented many unsafe threading issues that caused ImMobile to crash when users rapidly performed complex operations.
+
+I have since addressed many of these cases using atomic, but another refinement pass is still required in upcoming updates.
+
+Overall, this async task engine has significantly improved the ability to process tasks dynamically using regular Win32 code, without requiring a transition to UWP. The API also gives developers control over task classification, allowing them to specify the task type (Download, Background, Instant, Files, and so on), which ensures predictable scheduling and better performance.
+
+---
+
+## 📵 Forbidden Touch Zones
+
+Mobile top/bottom screen areas are semi-dead zones (used for notifications or gestures). Touch often fails there.
+
+I decided not to place anything critical in those spots, there are custom calculations to increase the delay of the pointer if the touch was on those places.
+
+---
+
+## 🔠 Fonts Management
+
+Mixed fonts can be a serious RAM killer. Initially, I assumed that adding FontAwesome would be a simple task.
+
+In early testing, I loaded the icon font with the full glyph set. While running in debug mode, I first assumed the slow startup time was caused by debug symbols or related tooling. However, after nearly a week of investigation, I noticed that the application was consuming around 160 MB of RAM.
+
+At that point, I still wasn’t certain of the root cause, as fonts were not yet on my radar. I then switched to detailed, line-by-line debugging to identify what was driving the excessive memory usage, and it turned out to be the font itself.
+
+To resolve this, I changed the approach to load only the specific glyphs required for icons instead of the full FontAwesome set, which reduced memory usage to a very low level.
+
+This optimization delayed the addition of support for more languages, since font handling needs to be integrated carefully to avoid similar memory issues.
+
+For now, however, ImMobile provides the ability to add custom fonts with advanced and dynamic configuration options, allowing users to customize this aspect when needed.
+
+---
+
+## 🖼️ Image Loading & EXIF
+
+Some issues can completely derail your workflow when you’re building something complex, forcing you to spend time studying problems you didn’t expect to deal with.
+
+I added wallpaper image support and suddenly ran into an unexpected issue: camera photos were appearing flipped.
+
+After some investigation, I discovered that EXIF orientation data exists and is not automatically handled by the OS or DirectX. Because of that, images captured by cameras or phones may require manual orientation correction.
+
+To address this, I implemented logic to detect EXIF orientation tags, apply the required rotation, and cache the corrected result.
+
+Later on, I found that WinRT already provides APIs that handle this scenario. At that point, it felt like the original solution was a waste of time. This really highlights the need for better WinRT documentation — especially now, in the AI era, where development tools and editors should be able to inform developers that WinRT can handle manual pixel transformations and image orientation internally. Instead, this kind of knowledge often remains buried or discovered only through trial and error.
+
+Regardless, the feature works correctly now. Even very large images are properly processed, compressed, and cached.
+
+---
+
+## 🔌 API & Extensions
+
+TBC..
+
+---
+
+## 📜 JavaScript (JSRuntime)
+
+TBC..
+
