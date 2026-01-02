@@ -456,7 +456,7 @@ I decided not to place anything critical in those spots, there are custom calcul
 
 Mixed fonts can be a serious RAM killer. Initially, I assumed that adding FontAwesome would be a simple task.
 
-In early testing, I loaded the icon font with the full glyph set. While running in debug mode, I first assumed the slow startup time was caused by debug symbols or related tooling. However, after nearly a week of investigation, I noticed that the application was consuming around 160 MB of RAM.
+In early testing, I loaded the icon font with the full glyph set. While running in debug mode, I first assumed the slow startup time was caused by debug symbols or related tooling. However, after nearly a week of ignoring this issue, I noticed that the application was consuming around 160 MB of RAM.
 
 At that point, I still wasn’t certain of the root cause, as fonts were not yet on my radar. I then switched to detailed, line-by-line debugging to identify what was driving the excessive memory usage, and it turned out to be the font itself.
 
