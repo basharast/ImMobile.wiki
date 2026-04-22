@@ -42,6 +42,10 @@ this solve a lot of problems when your app/game has resources and will cause con
 
 ## ⚠️ Limitations
 
-On Windows 10 Mobile there is no GDI APIs (or few exists), so we had to handle that internally
+On Windows 10 Mobile there are no GDI APIs (or few exists), so we had to handle that internally
 
 this result in partial support of the GDI UIs, you can always use DirectX or ImGui as frontend for full support.
+
+also loading desktop app doesn't guarantee that it will have full access same as desktop, 
+
+it will subject to the same UWP limitations with few exceptions that ImMobile resolve and patch internally.
