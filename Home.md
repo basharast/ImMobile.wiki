@@ -7,6 +7,7 @@ Welcome to the ImMobile wiki!
 - 🧰 [Installation](https://github.com/basharast/ImMobile/wiki/Installation)   
 - 📜 [About (Credits)](https://github.com/basharast/ImMobile/wiki/Credits)  
 - 📚 [ImMobile Story](https://github.com/basharast/ImMobile/wiki/Story)  
+- 🧩 [Desktop Bridge](https://github.com/basharast/ImMobile/wiki/Desktop-Bridge)
 - 🔐 [Privacy Statement](https://github.com/basharast/ImMobile/wiki/Privacy) 
 
 
