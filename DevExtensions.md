@@ -516,7 +516,7 @@ Imm::Archives::Compress(folder, archive, callback); // Compresses folder into ar
 ## 🧩 App
 ### 📍 Localization
 ```cpp
-Imm::App::Localization::GetLocalString(data);
+Imm::App::Localization::GetLocalString(data); // We rarely use this now
 ```
 
 Note that you don't have to handle translation for multi language support,
