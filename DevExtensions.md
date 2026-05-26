@@ -139,7 +139,7 @@ Imm::App::Extension::RegisterAddonItem("ImmExt", ICON_FA_WRENCH, [&]() {
 
 ---
 
-## 🪟 `ToggleGUI()`
+## 🔧 `ToggleGUI()`
 
 ```cpp
 void ToggleGUI() override;
@@ -518,6 +518,12 @@ Imm::Archives::Compress(folder, archive, callback); // Compresses folder into ar
 ```cpp
 Imm::App::Localization::GetLocalString(data);
 ```
+
+Note that you don't have to handle translation for multi language support,
+
+all you need is to check [fonts languages](https://github.com/basharast/ImMobile/tree/main/docs/langs) and use the English term only,
+
+ImMobile will handle the output and provide the translation when the user has another language.
 
 ### 🖼️ UI
 ```cpp
