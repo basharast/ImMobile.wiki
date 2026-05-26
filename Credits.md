@@ -40,6 +40,7 @@
 
 - [BalazsJako (Text editor)](https://github.com/BalazsJako/ImGuiColorTextEdit)  
 - [goossens (New text editor)](https://github.com/goossens/ImGuiColorTextEdit)  
+- [oscar7070 (RTLScript)](https://github.com/oscar7070/RTLScript)
 - [Deathstroke (Notifications)](https://github.com/patrickcjk/imgui-notify)  
 - [dfranx (File manager)](https://github.com/dfranx/ImFileDialog)  
 - [Pascal Thomet (Calculator)](https://github.com/pthom/rpn_calculator)  
