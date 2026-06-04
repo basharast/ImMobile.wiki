@@ -48,7 +48,7 @@ then you can install the main package that ends with `WP8.1`
 
 Here you have two cases:
 
-- Surface with 8.1 OS
+- Surface with 8.1 OS [Not Available]
 - Surface with Windows 10
 
 the package that ends with `surface` designed for 8.1 (not 10) and not tested 
@@ -58,6 +58,8 @@ if your surface has Windows 10, then just use `W10M` version
 the package for `W10M` is universal ARM32 package (UWP) not only for W10M
 
 but was marked like this so normal users can recognize it easily
+
+I may re-release the 8.1 Surface version on 1.3.5 or later until it's properly tested.
 
 ---
 
