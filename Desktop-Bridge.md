@@ -35,10 +35,13 @@ this solve a lot of problems when your app/game has resources and will cause con
 - Simple GDI
 - Cube3D
 - Cube3D (Shadow)
-- Sprite Sheet
 - ImGui Win32
 - Desktop APIs
 - GDI & DirectX
+
+Checkout this repo [click here](https://mega.nz/folder/L1QmmBZT#fpcxKvK8DqcG0mfIRbTKgQ)
+
+or simply from ImMobile `MEGA` section open ImMobile repo and choose `Desktop Bridge`
 
 ## ⚠️ Limitations
 
